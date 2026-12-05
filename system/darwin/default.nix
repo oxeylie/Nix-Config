@@ -6,6 +6,7 @@
     ./system.nix
     ./wacom-driver.nix
     ./homebrew.nix
+    ./auto_mount.nix
     ./../../modules/window-man/default.nix
     ../common/default.nix
   ];

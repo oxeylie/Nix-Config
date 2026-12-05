@@ -54,6 +54,7 @@
           "finetune"
           "sill"
           #"picoscope"
+          "ungoogled-chromium"
 
           # Media
           "vlc"
