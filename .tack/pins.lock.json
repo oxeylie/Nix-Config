@@ -1,7 +1,9 @@
 {
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
+    "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
+    "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
   },
   "flake-parts": {
@@ -13,6 +15,15 @@
     "lastModified": 1796169493,
     "public": true
   },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+    "lastModified": 1797138132,
+    "public": true
+  },
   "import-tree": {
     "type": "github",
     "owner": "vic",
@@ -20,6 +31,15 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
+    "public": true
+  },
+  "nixos-apple-silicon": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nixos-apple-silicon",
+    "rev": "63771ad9cbd476931681191c1b93cd9a8a497dc0",
+    "narHash": "sha256-ySWPcZcaWwSUdafcwrCO8x1rxhLdbRDPoeABilmq4f0=",
+    "lastModified": 1796611827,
     "public": true
   },
   "nixpkgs": {

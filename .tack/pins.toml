@@ -65,3 +65,9 @@ url = "github:hercules-ci/flake-parts"
 
 [inputs.import-tree]
 url = "github:vic/import-tree"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.nixos-apple-silicon]
+url = "github:nix-community/nixos-apple-silicon"

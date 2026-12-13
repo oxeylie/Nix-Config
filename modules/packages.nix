@@ -1,5 +1,0 @@
-{ ... }: {
-  perSystem = { pkgs, ... }: {
-    legacyPackages = pkgs;
-  };
-}
