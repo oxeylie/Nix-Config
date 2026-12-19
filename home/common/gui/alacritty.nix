@@ -7,7 +7,8 @@
       ...
     }:
     let
-      inherit (lib) optionalAttrs;
+      inherit (lib) optionalAttrs mkIf;
+      cfg = config.hm;
       theme = config.theme;
       colors = theme.colors;
 
@@ -53,26 +54,28 @@
         self.modules.hm-generic.theme
       ];
 
-      programs.alacritty = {
-        enable = config.hm.gui.enable;
-        settings = {
-          font.size = 11;
-          font.normal = {
-            family = "JetBrainsMono Nerd Font";
-          };
-          window = {
-            padding = {
-              x = 5;
-              y = 0;
+      config = mkIf cfg.gui.enable {
+        programs.alacritty = {
+          enable = config.hm.gui.enable;
+          settings = {
+            font.size = 11;
+            font.normal = {
+              family = "JetBrainsMono Nerd Font";
             };
-            opacity = 0.85;
-            blur = true;
+            window = {
+              padding = {
+                x = 5;
+                y = 0;
+              };
+              opacity = 0.85;
+              blur = true;
+            };
+          }
+          // optionalAttrs theme.enable {
+            general.import = [ alacritty-theme ];
           };
-        }
-        // optionalAttrs theme.enable {
-          general.import = [ alacritty-theme ];
         };
+        # stylix.targets.alacritty.enable = false
       };
-      # stylix.targets.alacritty.enable = false
     };
 }

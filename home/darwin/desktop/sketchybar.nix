@@ -13,8 +13,9 @@
         mkOption
         types
         optionalString
+        optionalAttrs
         ;
-      cfg = config.hm.status-bar;
+      cfg = config.desktop.status-bar;
       theme = config.theme;
       safe-theme-name = builtins.toJSON theme.name;
 
@@ -66,7 +67,7 @@
         '';
     in
     {
-      options.hm = {
+      options.desktop = {
         status-bar.enable = mkOption {
           type = types.bool;
           default = true;
@@ -74,62 +75,65 @@
         };
       };
 
-      config = mkIf cfg.enable {
-        home.packages = with pkgs; [
-          sketchybar-app-font
-          menubar-cli
-          ft-haptic
-        ];
-
-        programs.sketchybar = {
-          enable = true;
-          package = pkgs.sketchybar-patch;
-          service = rec {
-            enable = true;
-            errorLogFile = "/tmp/sketchybar.log";
-            outLogFile = errorLogFile;
-          };
-          configType = "lua";
-          config = {
-            source = "${inputs.sketchybar-config}";
-            recursive = true;
-          };
-          extraPackages = with pkgs; [
+      config = mkIf cfg.enable (
+        {
+          home.packages = with pkgs; [
+            sketchybar-app-font
             menubar-cli
             ft-haptic
-            imagemagick
-            sketchybar-app-font
-            nix
-            yabai
-            jq
           ];
-        };
 
-        launchd.agents.sketchybar.config.EnvironmentVariables = mkIf cfg.enable {
-          SKETCHYBAR_CONFIG = "${pkgs.writeText "sketchybar-config.lua" (
-            ''
-              bd_display_groups = {
-                ["Dual External"]       = { icon = "􀨧" },
-                ["Built-in + External"] = { icon = "􂤓" },
-                ["Built-in"]            = { icon = "􁈸" }
-              }
-              local system_menu_host
-              if tonumber(os_version[1]) >= 27 then 
-              	system_menu_host = "com.apple.MenuBarAgent"
-              else 
-              	system_menu_host = "com.apple.controlcenter"
-              end
-              controls = {
-                { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
-              }
-              git_key = "${sys-config.sops.secrets.github-token.path}"
-            ''
-            + optionalString theme.enable ''
-              theme = ${safe-theme-name}
-              theme_file = "${pkgs.writeText "sketchybar-${lib.strings.sanitizeDerivationName theme.name}.lua" sketchybar-theme}"
-            ''
-          )}";
-        };
-      };
+          programs.sketchybar = {
+            enable = true;
+            package = pkgs.sketchybar-patch;
+            service = rec {
+              enable = true;
+              errorLogFile = "/tmp/sketchybar.log";
+              outLogFile = errorLogFile;
+            };
+            configType = "lua";
+            config = {
+              source = "${inputs.sketchybar-config}";
+              recursive = true;
+            };
+            extraPackages = with pkgs; [
+              menubar-cli
+              ft-haptic
+              imagemagick
+              sketchybar-app-font
+              nix
+              yabai
+              jq
+            ];
+          };
+
+          launchd.agents.sketchybar.config.EnvironmentVariables = mkIf cfg.enable {
+            SKETCHYBAR_CONFIG = "${pkgs.writeText "sketchybar-config.lua" (
+              ''
+                bd_display_groups = {
+                  ["Dual External"]       = { icon = "􀨧" },
+                  ["Built-in + External"] = { icon = "􂤓" },
+                  ["Built-in"]            = { icon = "􁈸" }
+                }
+                local system_menu_host
+                if tonumber(os_version[1]) >= 27 then 
+                	system_menu_host = "com.apple.MenuBarAgent"
+                else 
+                	system_menu_host = "com.apple.controlcenter"
+                end
+                controls = {
+                  { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
+                }
+                git_key = "${sys-config.sops.secrets.github-token.path}"
+              ''
+              + optionalString theme.enable ''
+                theme = ${safe-theme-name}
+                theme_file = "${pkgs.writeText "sketchybar-${lib.strings.sanitizeDerivationName theme.name}.lua" sketchybar-theme}"
+              ''
+            )}";
+          };
+        }
+        // optionalAttrs (config ? desktop.padding.bar-top) { desktop.padding.bar-top = 38; }
+      );
     };
 }

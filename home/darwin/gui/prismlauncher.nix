@@ -7,7 +7,7 @@
       ...
     }:
     let
-      inherit (lib) optionals optionalAttrs;
+      inherit (lib) mkIf optionalAttrs;
       cfg = config.hm;
 
       prismlauncher-theme =
@@ -48,11 +48,12 @@
     {
       imports = [ self.modules.hm-generic.home ];
 
-      home.packages = optionals cfg.gui.enable [ pkgs.prismlauncher ];
-
-      home.file = optionalAttrs config.theme.enable {
-        "Library/Application Support/PrismLauncher/themes/custom-theme/theme.json".text =
-          prismlauncher-theme;
+      config = mkIf cfg.gui.enable {
+        home.packages = [ pkgs.prismlauncher ];
+        home.file = optionalAttrs config.theme.enable {
+          "Library/Application Support/PrismLauncher/themes/custom-theme/theme.json".text =
+            prismlauncher-theme;
+        };
       };
     };
 }
