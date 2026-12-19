@@ -280,18 +280,18 @@
       ];
     in
     {
-      config = {
-        programs.neovim = {
-          enable = true;
-          extraPackages = nvim-lsp-pkgs ++ nvim-plugin-extrapkgs;
-          extraLuaPackages = nvim-lua-pkgs;
-          plugins = nvim-plugin-pkgs;
-          initLua = nvim-config;
-        };
-
-        home.file.".clang-format".text = clangd-config;
-
-        # stylix.targets.neovim.enable = theme.nvim-theme == null;
+      programs.neovim = {
+        enable = true;
+        extraPackages = nvim-lsp-pkgs ++ nvim-plugin-extrapkgs;
+        extraLuaPackages = nvim-lua-pkgs;
+        plugins = nvim-plugin-pkgs;
+        initLua = nvim-config;
       };
+
+      home.file.".clang-format".text = clangd-config;
+
+      home.sessionVariables.EDITOR = "${pkgs.nvim}/bin/nvim";
+
+      # stylix.targets.neovim.enable = theme.nvim-theme == null;
     };
 }

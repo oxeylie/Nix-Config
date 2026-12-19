@@ -19,6 +19,7 @@
     {
       imports = [
         self.modules.generic.sys-conf
+        self.modules.generic.data-drive
       ];
 
       options.sys = {
@@ -26,18 +27,6 @@
           type = types.bool;
           default = true;
           description = "Enable configuration of darwin options";
-        };
-        external-drive = {
-          enable = mkOption {
-            type = types.bool;
-            default = true;
-            description = "Enable linking of external-drive";
-          };
-          path = mkOption {
-            type = types.str;
-            default = "";
-            description = "Mount point for the shared disk";
-          };
         };
       };
 
@@ -68,8 +57,6 @@
 
         # Users
         users.users.${config.sys.main-user} = {
-          # Needed For Home-Manager
-          home = "/Users/${config.sys.main-user}";
           gid = 20;
         };
         system.primaryUser = config.sys.main-user;
@@ -95,10 +82,10 @@
               ${pkgs.mkalias}/bin/mkalias "$src" "/Applications/Nix Apps/$app_name"
             done
           ''
-          + optionalString cfg.external-drive.enable ''
+          + optionalString cfg.data-drive.enable ''
             rm -rf /Applications/External\ Apps
             mkdir -p /Applications/External\ Apps
-            find ${cfg.external-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
+            find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
             while read -r src; do
               app_name=$(basename "$src")
               echo "copying $src" >&2

@@ -1,0 +1,3 @@
+{ ... }: {
+  lib.overlays.src = ./.;
+}

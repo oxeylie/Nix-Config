@@ -1,9 +1,8 @@
 { ... }: {
   flake.modules.generic.theme =
-    { lib, config, ... }:
+    { lib, ... }:
     let
-      inherit (lib) mkDefault mkOption types;
-      cfg = config.sys.theme;
+      inherit (lib) mkOption types;
     in
     {
       options.sys.theme = {

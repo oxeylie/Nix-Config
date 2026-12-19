@@ -1,26 +1,39 @@
 { self, ... }: {
-  flake.modules.generic.nix-conf = { config, ... }: {
-    imports = [
-      self.modules.generic.sys-conf
-    ];
+  flake.modules.generic.nix-conf =
+    { config, lib, ... }:
+    let
+      inherit (lib) mkOption types;
+    in
+    {
+      imports = [
+        self.modules.generic.sys-conf
+      ];
 
-    config = {
-      nix = {
-        enable = true;
-        settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-          trusted-users = [
-            config.sys.main-user
-            "root"
-          ];
+      options.nix-conf = {
+        gc.enable = mkOption {
+          type = types.bool;
+          default = true;
+          description = "Run optimise and gc periodically";
         };
-        gc.options = "--delete-older-than 15d";
       };
 
-      system.configurationRevision = self.rev or self.dirtyRev or null;
+      config = {
+        nix = {
+          enable = true;
+          settings = {
+            experimental-features = [
+              "nix-command"
+              "flakes"
+            ];
+            trusted-users = [
+              config.sys.main-user
+              "root"
+            ];
+          };
+          gc.options = "--delete-older-than 15d";
+        };
+
+        system.configurationRevision = self.rev or self.dirtyRev or null;
+      };
     };
-  };
 }

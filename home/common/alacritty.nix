@@ -48,30 +48,28 @@
       '';
     in
     {
-			imports = [ self.modules.hm-generic.home ];
+      imports = [ self.modules.hm-generic.home ];
 
-      config = {
-        programs.alacritty = {
-          enable = config.hm.gui.enable;
-          settings = {
-            font.size = 11;
-            font.normal = {
-              family = "JetBrainsMono Nerd Font";
-            };
-            window = {
-              padding = {
-                x = 5;
-                y = 0;
-              };
-              opacity = 0.85;
-              blur = true;
-            };
-          }
-          // optionalAttrs theme.enable {
-            general.import = [ alacritty-theme ];
+      programs.alacritty = {
+        enable = config.hm.gui.enable;
+        settings = {
+          font.size = 11;
+          font.normal = {
+            family = "JetBrainsMono Nerd Font";
           };
+          window = {
+            padding = {
+              x = 5;
+              y = 0;
+            };
+            opacity = 0.85;
+            blur = true;
+          };
+        }
+        // optionalAttrs theme.enable {
+          general.import = [ alacritty-theme ];
         };
-        # stylix.targets.alacritty.enable = false
       };
+      # stylix.targets.alacritty.enable = false
     };
 }

@@ -1,6 +1,6 @@
 { ... }: {
   flake.modules.hm-generic = { lib, ... }: {
-    config.programs.btop = {
+    programs.btop = {
       enable = true;
       settings = {
         color_theme = lib.mkDefault "Default";

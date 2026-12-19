@@ -8,10 +8,10 @@
     }:
     let
       inherit (lib) mkOption types mkIf;
-      cfg = config.sys.plasma-wm;
+      cfg = config.sys.plasma;
     in
     {
-      options.sys.plasma-wm = {
+      options.sys.plasma = {
         enable = mkOption {
           type = types.bool;
           default = true;
@@ -48,17 +48,19 @@
           '')
         ];
 
-        services.accounts-daemon.enable = true;
-        systemd.tmpfiles.rules = [
-          "d /var/lib/AccountsService/icons 0755 root root -"
-          "d /var/lib/AccountsService/users 0755 root root -"
-          "L+ /var/lib/AccountsService/icons/${config.users.users.camille.name} - - - - ${./../../resources/oxeylie.jpg}"
-          "L+ /var/lib/AccountsService/users/${config.users.users.camille.name} - - - - ${pkgs.writeText config.users.users.camille.name ''
-            [User]
-            Icon=/var/lib/AccountsService/icons/${config.users.users.camille.name}
-            SystemAccount=false
-          ''}"
-        ];
+        # TODO: Improve to allow per-user definition
+
+        # services.accounts-daemon.enable = true;
+        # systemd.tmpfiles.rules = [
+        #   "d /var/lib/AccountsService/icons 0755 root root -"
+        #   "d /var/lib/AccountsService/users 0755 root root -"
+        #   "L+ /var/lib/AccountsService/icons/${config.users.users.camille.name} - - - - ${./../../resources/oxeylie.jpg}"
+        #   "L+ /var/lib/AccountsService/users/${config.users.users.camille.name} - - - - ${pkgs.writeText config.users.users.camille.name ''
+        #     [User]
+        #     Icon=/var/lib/AccountsService/icons/${config.users.users.camille.name}
+        #     SystemAccount=false
+        #   ''}"
+        # ];
 
         # stylix.targets = {
         #   qt.enable = false;

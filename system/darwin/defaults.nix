@@ -19,7 +19,6 @@
     {
       imports = [
         self.modules.darwin.sys-conf
-        # self.modules.generic.sys-conf
         self.modules.generic.theme
       ];
 
@@ -118,9 +117,9 @@
                 "/System/Applications/Photos.app"
                 "/System/Applications/Music.app"
                 (mkIf builtins.pathExists "/Applications/VLC.app")
-                (mkIf cfg.external-drive.enable "${cfg.external-drive.path}/Applications/Word.app")
-                (mkIf cfg.external-drive.enable "${cfg.external-drive.path}/Applications/PowerPoint.app")
-                (mkIf cfg.external-drive.enable "${cfg.external-drive.path}/Applications/Excel.app")
+                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/Word.app")
+                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/PowerPoint.app")
+                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/Excel.app")
                 "/System/Applications/Notes.app"
                 (mkIf builtins.pathExists "/Applications/PDFgear.app")
               ];
