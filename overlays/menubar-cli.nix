@@ -6,7 +6,7 @@ let
       name = "menubar-cli";
       version = "2.2";
 
-      src = "${config.lib.overlays.src}/menubar-cli";
+      src = "${config.lib.resources.src}/menubar-cli";
 
       nativeBuildInputs = [ pkgs.clang ];
 

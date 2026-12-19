@@ -5,7 +5,7 @@
       inherit (lib) mkOption types;
     in
     {
-      options.sys.theme = {
+      options.theme = {
         enable = mkOption {
           type = types.bool;
           default = false;

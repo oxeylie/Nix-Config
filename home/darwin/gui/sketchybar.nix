@@ -15,17 +15,18 @@
         optionalString
         ;
       cfg = config.hm.status-bar;
-      safe-theme-name = builtins.toJSON sys-config.theme.name;
+      theme = config.theme;
+      safe-theme-name = builtins.toJSON theme.name;
 
       sketchybar-theme =
         let
-          inherit (sys-config.lib.theme)
+          inherit (theme)
             hexColorToHexValue
             RGBToHex
             darkenRGB
             hexToRGB
             ;
-          colors = sys-config.theme.colors;
+          colors = theme.colors;
           check = test_value: fallback: if test_value != null then test_value else fallback;
         in
         ''
@@ -120,13 +121,12 @@
               end
               controls = {
                 { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
-                --{ icon = "􀌆", app = "com.finetuneapp.FineTune", id = "0" },
               }
               git_key = "${sys-config.sops.secrets.github-token.path}"
             ''
-            + optionalString sys-config.theme.enable ''
+            + optionalString theme.enable ''
               theme = ${safe-theme-name}
-              theme_file = "${pkgs.writeText "sketchybar-${lib.strings.sanitizeDerivationName sys-config.theme.name}.lua" sketchybar-theme}"
+              theme_file = "${pkgs.writeText "sketchybar-${lib.strings.sanitizeDerivationName theme.name}.lua" sketchybar-theme}"
             ''
           )}";
         };

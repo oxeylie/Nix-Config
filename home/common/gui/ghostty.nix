@@ -1,17 +1,18 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.hm-generic.ghostty =
     {
       pkgs,
       lib,
-      sys-config,
       config,
       ...
     }:
     let
       inherit (lib) optionalAttrs;
+      theme = config.theme;
+
       ghostty-theme =
         let
-          colors = sys-config.theme.colors;
+          colors = theme.colors;
         in
         ''
           palette = 0= ${colors.backgrounds.overlay}
@@ -39,6 +40,8 @@
         '';
     in
     {
+      imports = [ self.modules.hm-generic.theme ];
+
       programs.ghostty = {
         enable = config.hm.gui;
         package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
@@ -53,8 +56,8 @@
         // optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           keybind = "global:cmd+opt+ctrl+space=toggle_quick_terminal";
         }
-        // optionalAttrs sys-config.theme.enable {
-          theme = "${pkgs.writeText "ghostty-theme-${sys-config.theme.name}" ghostty-theme}";
+        // optionalAttrs theme.enable {
+          theme = "${pkgs.writeText "ghostty-theme-${theme.name}" ghostty-theme}";
         };
       };
       # stylix.targets.ghostty.enable = false;

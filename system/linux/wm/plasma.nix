@@ -1,5 +1,5 @@
 { ... }: {
-  flake.modules.nixos.plasma-conf =
+  flake.modules.nixos.plasma =
     {
       pkgs,
       lib,
@@ -8,22 +8,22 @@
     }:
     let
       inherit (lib) mkOption types mkIf;
-      cfg = config.sys.plasma;
+      cfg = config.wm;
     in
     {
-      options.sys.plasma = {
+      options.wm.plasma = {
         enable = mkOption {
           type = types.bool;
-          default = true;
+          default = false;
         };
-        gui-pkgs.enable = mkOption {
+        additionals.enable = mkOption {
           type = types.bool;
           default = true;
           description = "Adds gui-pkgs alongside KDE";
         };
       };
 
-      config = mkIf cfg.enable {
+      config = mkIf cfg.plasma.enable {
         # Xserver for login
         services.xserver = {
           enable = true;
@@ -44,7 +44,7 @@
         environment.systemPackages = [
           (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
             [General]
-            background=${config.common.theme.wallpaper}
+            background=${config.wm.wallpaper}
           '')
         ];
 

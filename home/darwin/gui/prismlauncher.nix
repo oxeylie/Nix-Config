@@ -3,7 +3,6 @@
     {
       pkgs,
       lib,
-      sys-config,
       config,
       ...
     }:
@@ -13,7 +12,7 @@
 
       prismlauncher-theme =
         let
-          colors = sys-config.theme.colors;
+          colors = config.theme.colors;
           check = test_value: fallback: if test_value != null then test_value else fallback;
         in
         builtins.toJSON {
@@ -51,7 +50,7 @@
 
       home.packages = optionals cfg.gui.enable [ pkgs.prismlauncher ];
 
-      home.file = optionalAttrs sys-config.theme.enable {
+      home.file = optionalAttrs config.theme.enable {
         "Library/Application Support/PrismLauncher/themes/custom-theme/theme.json".text =
           prismlauncher-theme;
       };

@@ -79,7 +79,7 @@
             while read -r src; do
               app_name=$(basename "$src")
               echo "copying $src" >&2
-              ${pkgs.mkalias}/bin/mkalias "$src" "/Applications/Nix Apps/$app_name"
+              ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
             done
           ''
           + optionalString cfg.data-drive.enable ''
@@ -89,7 +89,7 @@
             while read -r src; do
               app_name=$(basename "$src")
               echo "copying $src" >&2
-              ${pkgs.mkalias}/bin/mkalias "$src" "/Applications/External Apps/$app_name"
+              ${lib.getExe pkgs.mkalias} "$src" "/Applications/External Apps/$app_name"
             done
           '';
 

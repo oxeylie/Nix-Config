@@ -66,7 +66,6 @@
             ThrottleInterval = 2;
           };
         };
-
       };
     };
 }

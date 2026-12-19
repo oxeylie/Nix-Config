@@ -2,25 +2,25 @@
   flake.modules.hm-linux.plasma =
     {
       lib,
-      sys-config,
       config,
       ...
     }:
     let
       inherit (lib) mkOption types mkIf;
-      cfg = config.hm;
-      theme-lib = sys-config.lib.theme;
+      cfg = config.desktop;
+      theme = config.theme;
+      theme-lib = config.lib.theme;
 
       plasma-theme =
         let
           hexRGBstr = hex-code: theme-lib.RGBStringSep "," (theme-lib.hexToRGB hex-code);
           attrHexRGBstr = builtins.mapAttrs (_: hex-code: hexRGBstr hex-code);
           colors = {
-            accent = hexRGBstr sys-config.theme.colors.accent;
-            text = attrHexRGBstr sys-config.theme.colors.text;
-            colors = attrHexRGBstr sys-config.theme.colors.colors;
-            colors_variant = attrHexRGBstr sys-config.theme.colors.colors_variant;
-            backgrounds = attrHexRGBstr sys-config.theme.colors.backgrounds;
+            accent = hexRGBstr theme.colors.accent;
+            text = attrHexRGBstr theme.colors.text;
+            colors = attrHexRGBstr theme.colors.colors;
+            colors_variant = attrHexRGBstr theme.colors.colors_variant;
+            backgrounds = attrHexRGBstr theme.colors.backgrounds;
           };
 
           title_bar = {
@@ -211,30 +211,18 @@
         };
     in
     {
-      options.hm = {
+      options.desktop = {
         plasma.enable = mkOption {
           type = types.bool;
-          default = sys-config.plasma.enable or false;
+          default = false;
           description = "Enables configuration of plasma desktop";
-        };
-        wm = {
-          wallpaper = mkOption {
-            type = types.nullOr types.path;
-            default = sys-config.theme.wallpaper or null;
-            description = "Set WM wallpaper";
-          };
-          user-picture = mkOption {
-            type = types.nullOr types.path;
-            default = null;
-            description = "Set user profile-picture";
-          };
         };
       };
 
       config = mkIf cfg.plasma.enable {
         programs.plasma = {
           enable = true;
-          configFile.kdeglobals = mkIf sys-config.theme.enable plasma-theme;
+          configFile.kdeglobals = mkIf theme.enable plasma-theme;
           workspace = {
             lookAndFeel = "org.kde.breezedark.desktop";
             theme = "breeze-dark";
@@ -385,7 +373,7 @@
           ];
         };
 
-        home.file.".face.icon".source = config.wm.user-picture;
+        home.file.".face.icon".source = config.desktop.user-picture;
 
         # stylix.targets = {
         #   gtk.enable = false;

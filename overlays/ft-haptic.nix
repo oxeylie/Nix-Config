@@ -6,7 +6,7 @@ let
       name = "ft-haptic";
       version = "1.0";
 
-      src = "${config.lib.overlays.src}/ft-haptic";
+      src = "${config.lib.resources.src}/ft-haptic";
 
       nativeBuildInputs = [ pkgs.clang ];
 

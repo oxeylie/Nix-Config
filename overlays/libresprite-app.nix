@@ -33,9 +33,7 @@ let
           mkdir -p $app_path/Contents/MacOS
           mkdir -p $app_path/Contents/Resources
 
-          ln -s ${pkgs.writeShellScriptBin "${wrapper}" ''
-            ${pkgs.libresprite}/bin/libresprite
-          ''}/bin/${wrapper} $app_path/Contents/MacOS/
+          ln -s ${pkgs.writeShellScriptBin "${wrapper}" (lib.getExe pkgs.libresprite)}/bin/${wrapper} $app_path/Contents/MacOS/
           $sips -s format icns ${pkgs.libresprite}/share/libresprite/data/icons/ase64.png -z 128 128 \
             --out $app_path/Contents/Resources/AppIcon.icns
 

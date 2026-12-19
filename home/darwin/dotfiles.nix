@@ -1,12 +1,14 @@
-{ ... }: {
+{ config, ... }:
+let
+  flake-resources = config.lib.resources;
+in
+{
   flake.modules.hm-darwin.dotfiles =
     { lib, ... }:
     {
       home.file = {
-        "Library/Group Containers/UBF8T346G9.Office/User Content.localized/Themes.localized/Default Theme.potm".source =
-          ../../resources/Excel_Default.potm;
-        "Library/Services/Force Unmount.workflow".source = ../../resources/Force-Unmount.workflow;
-        "Library/Services/Make Symlink.workflow".source = ../../resources/Make-SymLink.workflow;
+        "Library/Services/Force Unmount.workflow".source = "${flake-resources.resources}/force-unmount.workflow";
+        "Library/Services/Make Symlink.workflow".source = "${flake-resources.resources}/make-symLink.workflow";
       };
 
       home.activation.externalDriveLinks = lib.hm.dag.entryAfter [

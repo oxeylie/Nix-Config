@@ -20,8 +20,8 @@
         };
 
         hm.shell.extraInitContent = ''
-          alias ll="${pkgs.eza}/bin/eza --long --header --git --icons=auto"
-          alias fzf-p="${pkgs.fzf}/bin/fzf --preview='bat --color=always --style=numbers {}' --bind 'focus:transform-header:file --brief {}'
+          alias ll="${lib.getExe pkgs.eza} --long --header --git --icons=auto"
+          alias fzf-p="${lib.getExe pkgs.fzf} --preview='bat --color=always --style=numbers {}' --bind 'focus:transform-header:file --brief {}'
         '';
 
         home.packages = with pkgs; [

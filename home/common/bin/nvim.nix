@@ -1,13 +1,13 @@
-{ ... }: {
+{ self, ... }: {
   flake.modules.hm-generic.nvim =
     {
       pkgs,
       lib,
-      sys-config,
+      config,
       ...
     }:
     let
-      theme = sys-config.common.theme;
+      theme = config.theme;
 
       clangd-config = ''
         BasedOnStyle: LLVM
@@ -280,6 +280,8 @@
       ];
     in
     {
+      imports = [ self.modules.hm-generic.theme ];
+
       programs.neovim = {
         enable = true;
         extraPackages = nvim-lsp-pkgs ++ nvim-plugin-extrapkgs;
@@ -290,7 +292,7 @@
 
       home.file.".clang-format".text = clangd-config;
 
-      home.sessionVariables.EDITOR = "${pkgs.nvim}/bin/nvim";
+      home.sessionVariables.EDITOR = lib.getExe pkgs.nvim;
 
       # stylix.targets.neovim.enable = theme.nvim-theme == null;
     };

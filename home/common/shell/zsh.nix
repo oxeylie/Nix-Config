@@ -13,7 +13,7 @@
         mkBefore
         concatStrings
         ;
-      clrs = {
+      colors = {
         black = "0";
         red = "1";
         green = "2";
@@ -70,32 +70,32 @@
           };
 
           styles = {
-            comment = "fg=${clrs.black_}";
-            unknown-token = "fg=${clrs.red},underline,bold";
-            reserved-word = "fg=${clrs.purple},bold";
-            builtin = "fg=${clrs.blue_},bold";
-            command = "fg=${clrs.blue}";
-            alias = "fg=${clrs.blue_},underline";
-            function = "fg=${clrs.cyan}";
-            commandseparator = "fg=${clrs.black_},bold";
-            path = "fg=${clrs.white},underline";
-            path_pathseparator = "fg=${clrs.cyan},underline";
-            globbing = "fg=${clrs.purple},bold";
-            command-substitution-delimiter-quoted = "fg=${clrs.purple}";
-            command-substitution-delimiter-unquoted = "fg=${clrs.cyan}";
-            single-hyphen-option = "fg=${clrs.green_}";
-            double-hyphen-option = "fg=${clrs.green},bold";
-            single-quoted-argument = "fg=${clrs.yellow},bold";
-            boudle-quoted-argument = "fg=${clrs.yellow}";
-            dollar-double-quoted-argument = "fg=${clrs.purple}";
-            dollar-argument = "fg=${clrs.purple}";
-            redirection = "fg=${clrs.cyan},bold,underline";
-            arithmetic-expansion = "fg=${clrs.cyan}";
-            assign = "fg=${clrs.white},underline";
-            bracket-level-1 = "fg=${clrs.cyan_}";
-            bracket-level-2 = "fg=${clrs.blue_}";
-            bracket-level-3 = "fg=${clrs.purple_}";
-            bracket-level-4 = "fg=${clrs.yellow_}";
+            comment = "fg=${colors.black_}";
+            unknown-token = "fg=${colors.red},underline,bold";
+            reserved-word = "fg=${colors.purple},bold";
+            builtin = "fg=${colors.blue_},bold";
+            command = "fg=${colors.blue}";
+            alias = "fg=${colors.blue_},underline";
+            function = "fg=${colors.cyan}";
+            commandseparator = "fg=${colors.black_},bold";
+            path = "fg=${colors.white},underline";
+            path_pathseparator = "fg=${colors.cyan},underline";
+            globbing = "fg=${colors.purple},bold";
+            command-substitution-delimiter-quoted = "fg=${colors.purple}";
+            command-substitution-delimiter-unquoted = "fg=${colors.cyan}";
+            single-hyphen-option = "fg=${colors.green_}";
+            double-hyphen-option = "fg=${colors.green},bold";
+            single-quoted-argument = "fg=${colors.yellow},bold";
+            boudle-quoted-argument = "fg=${colors.yellow}";
+            dollar-double-quoted-argument = "fg=${colors.purple}";
+            dollar-argument = "fg=${colors.purple}";
+            redirection = "fg=${colors.cyan},bold,underline";
+            arithmetic-expansion = "fg=${colors.cyan}";
+            assign = "fg=${colors.white},underline";
+            bracket-level-1 = "fg=${colors.cyan_}";
+            bracket-level-2 = "fg=${colors.blue_}";
+            bracket-level-3 = "fg=${colors.purple_}";
+            bracket-level-4 = "fg=${colors.yellow_}";
           };
         };
 
@@ -129,12 +129,12 @@
         enableZshIntegration = true;
         settings =
           let
-            background = clrs.black;
-            subtle = clrs.black_;
+            background = colors.black;
+            subtle = colors.black_;
 
             elems = [
               rec {
-                primary-color = clrs.purple;
+                primary-color = colors.purple;
                 l-fmt = [
                   "[](fg:${background})"
                   "$os"
@@ -152,7 +152,7 @@
                 };
               }
               rec {
-                primary-color = clrs.red;
+                primary-color = colors.red;
                 l-fmt = [
                   "$directory"
                   "[](fg:${primary-color} bg:${background})"
@@ -174,7 +174,7 @@
                 };
               }
               rec {
-                primary-color = clrs.cyan;
+                primary-color = colors.cyan;
                 l-fmt = [
                   "$git_branch"
                   "$git_status"
@@ -197,7 +197,7 @@
                 };
               }
               rec {
-                primary-color = clrs.yellow;
+                primary-color = colors.yellow;
                 l-fmt = [
                   "$c"
                   "$cpp"
@@ -224,7 +224,7 @@
                 };
               }
               rec {
-                primary-color = clrs.green;
+                primary-color = colors.green;
                 l-fmt = [
                   "$nix_shell"
                   "[](fg:${primary-color} bg:${background})"
@@ -243,7 +243,7 @@
                 };
               }
               rec {
-                primary-color = clrs.blue;
+                primary-color = colors.blue;
                 l-fmt = [
                   "$cmd_duration"
                   "[](fg:${primary-color} bg:${background})"
@@ -281,7 +281,7 @@
                 };
               }
               rec {
-                primary-color = clrs.green;
+                primary-color = colors.green;
                 l-fmt = [
                   "$username"
                 ];
@@ -297,7 +297,7 @@
                 };
               }
               rec {
-                primary-color = clrs.blue;
+                primary-color = colors.blue;
                 l-fmt = [
                   "[](fg:${primary-color} bg:${background})"
                   "$hostname"
@@ -314,7 +314,7 @@
                 };
               }
               rec {
-                primary-color = clrs.purple;
+                primary-color = colors.purple;
                 l-fmt = [
                   "[](fg:${primary-color} bg:${background})"
                   "$localip"
@@ -330,7 +330,7 @@
                 };
               }
               rec {
-                primary-color = clrs.white;
+                primary-color = colors.white;
                 l-fmt = [ ];
                 r-fmt = [
                   "[](fg:${background})" # "[](fg:2)"

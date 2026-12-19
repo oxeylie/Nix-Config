@@ -3,8 +3,9 @@
     { lib, config, ... }:
     let
       inherit (lib) optionals;
-      theme-cfg = config.sys.theme;
-      theme-clrs = theme-cfg.colors;
+      cfg = config.theme;
+      theme-lib = config.lib.theme;
+      colors = cfg.colors;
     in
     {
       import = [
@@ -14,9 +15,9 @@
       config = {
         console = {
           keyMap = "fr";
-          colors = optionals theme-cfg.enable (
-            map (v: config.lib.theme.hexColorToValue v) (
-              with theme-clrs;
+          colors = optionals cfg.enable (
+            map (v: theme-lib.hexColorToValue v) (
+              with colors;
               [
                 "#000000"
                 colors.red

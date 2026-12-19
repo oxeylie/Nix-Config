@@ -3,16 +3,17 @@
     {
       pkgs,
       lib,
-      sys-config,
+      config,
       ...
     }:
     let
       inherit (lib) optionalAttrs;
-      theme-lib = sys-config.lib.theme;
+      theme = config.theme;
+      theme-lib = config.lib.theme;
 
       xcode-theme =
         let
-          colors = sys-config.theme.colors;
+          colors = theme.colors;
           check = test_value: fallback: if test_value != null then test_value else fallback;
           rgbFormat = hex: theme-lib.RGBStringSep " " (theme-lib.RGBtoFloatRGB (theme-lib.hexToRGB hex));
         in
@@ -234,7 +235,7 @@
         '';
     in
     {
-      home.file = optionalAttrs sys-config.theme.enable {
+      home.file = optionalAttrs theme.enable {
         "Library/Developer/Xcode/UserData/FontAndColorThemes".source =
           pkgs.writeTextDir "Custom Theme.xccolortheme" xcode-theme;
       };

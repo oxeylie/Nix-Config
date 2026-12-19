@@ -109,7 +109,7 @@
             #"picoscope"
           ];
 
-          masApps = mkIf cfg.mas {
+          masApps = mkIf cfg.mas.enable {
             actions = 1586435171;
             Ferromagnetic = 1546537151;
             Pdf-Gear = 6469021132;
