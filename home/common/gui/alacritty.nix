@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-generic.alacritty =
+{ self, ... }:
+let
+  module-name = "alacritty";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -49,14 +54,13 @@
       '';
     in
     {
-      imports = [
-        self.modules.hm-generic.home
-        self.modules.hm-generic.theme
-      ];
+      key = "${module-class}-${module-name}";
 
-      config = mkIf cfg.gui.enable {
+      imports = [ self.modules.homeManager.theme ];
+
+      config = mkIf (cfg.gui.enable or true) {
         programs.alacritty = {
-          enable = config.hm.gui.enable;
+          enable = true;
           settings = {
             font.size = 11;
             font.normal = {

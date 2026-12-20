@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.nixos.plasma =
+{ ... }:
+let
+  module-name = "plasma";
+  module-class = "nixos";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -11,6 +16,8 @@
       cfg = config.wm;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.wm.plasma = {
         enable = mkOption {
           type = types.bool;

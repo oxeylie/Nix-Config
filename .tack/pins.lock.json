@@ -3,6 +3,8 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
+    "nix-darwin": "github:nix-darwin/nix-darwin",
+    "nix-homebrew": "github:zhaofengli-wip/nix-homebrew",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "sops-nix": "github:Mic92/sops-nix"
@@ -32,6 +34,24 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
+    "public": true
+  },
+  "nix-darwin": {
+    "type": "github",
+    "owner": "nix-darwin",
+    "repo": "nix-darwin",
+    "rev": "1396a335e0dc37fe89054a3ebb8dca21361af30d",
+    "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
+    "lastModified": 1797704897,
+    "public": true
+  },
+  "nix-homebrew": {
+    "type": "github",
+    "owner": "zhaofengli-wip",
+    "repo": "nix-homebrew",
+    "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+    "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+    "lastModified": 1795755327,
     "public": true
   },
   "nixos-apple-silicon": {

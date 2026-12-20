@@ -1,11 +1,18 @@
-{ ... }: {
-  flake.modules.hm-generic.fastfetch =
+{ ... }:
+let
+  module-name = "fastfetch";
+  module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { lib, config, ... }:
     let
       inherit (lib) mkOption types;
       cfg = config.hm.fastfetch;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.hm.fastfetch = {
         logo = mkOption {
           type = types.nullOr types.path;

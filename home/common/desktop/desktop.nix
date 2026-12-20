@@ -1,8 +1,12 @@
-{ self, lib, ... }:
+{ self, ... }:
 let
-  module =
+  module-name = "desktop";
+	module-class = "homeManager";
+in
+{
+  flake.modules.homeManager.${module-name} =
     {
-      _class,
+      osClass,
       lib,
       config,
       ...
@@ -18,9 +22,11 @@ let
       cfg = config.desktop;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports =
-        optionals (_class == "hm-nixos") [ self.modules.hm-nixos.plasma ]
-        ++ optionals (_class == "hm-darwin") [ self.modules.hm-darwin.yabai-skhd ];
+        optionals (osClass == "nixos") [ self.modules.homeManager.plasma ]
+        ++ optionals (osClass == "darwin") [ self.modules.homeManager.yabai-skhd ];
 
       options.desktop = {
         enable = mkOption {
@@ -58,23 +64,18 @@ let
               }
             );
         type = mkOption {
-          type = types.nullOr (types.enum (if (_class == "hm-nixos") then [ "plasma" ] else [ "yabai-skhd" ]));
+          type = types.nullOr (types.enum (if (osClass == "nixos") then [ "plasma" ] else [ "yabai-skhd" ]));
           default = null;
           description = "Set which desktop manager should be used";
         };
       };
 
       config =
-        optionalAttrs (_class == "hm-nixos") {
+        optionalAttrs (osClass == "nixos") {
           desktop.plasma.enable = cfg.type == "plasma";
         }
-        // optionalAttrs (_class == "hm-darwin") {
+        // optionalAttrs (osClass == "darwin") {
           desktop.yabai-skhd.enable = cfg.type == "yabai-skhd";
         };
     };
-in
-{
-  flake.modules = lib.genAttrs [ "hm-darwin" "hm-nixos" ] (_: {
-    desktop = module;
-  });
 }

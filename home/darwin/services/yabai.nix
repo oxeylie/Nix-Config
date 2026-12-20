@@ -1,9 +1,14 @@
-{ ... }: {
-  flake.modules.hm-darwin.yabai =
+{ ... }:
+let
+  module-name = "yabai";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
-      sys-config,
+      osConfig,
       config,
       ...
     }:
@@ -28,6 +33,8 @@
       );
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.services.yabai = {
         enable = mkOption {
           type = types.bool;
@@ -65,7 +72,7 @@
             ];
             KeepAlive = true;
             RunAtLoad = true;
-            EnvironmentVariables.PATH = "${cfg.package}/bin:${sys-config.environment.systemPath}";
+            EnvironmentVariables.PATH = "${cfg.package}/bin:${osConfig.environment.systemPath}";
           };
         };
       };

@@ -1,11 +1,18 @@
-{ ... }: {
-  flake.modules.darwin.yabai =
+{ ... }:
+let
+  module-name = "yabai";
+  module-class = "darwin";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { lib, config, ... }:
     let
       inherit (lib) mkOption types;
       cfg = config.wm;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.wm.yabai = {
         enable = mkOption {
           type = types.bool;
@@ -15,7 +22,7 @@
       };
 
       config = {
-        services.yabai.enableScriptingAdditions = cfg.yabai.enable;
+        services.yabai.enableScriptingAddition = cfg.yabai.enable;
       };
     };
 }

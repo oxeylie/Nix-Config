@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.darwin.sys-conf =
+{ self, ... }:
+let
+  module-name = "sys-conf";
+	module-class = "darwin";
+in
+{
+  flake.modules.darwin.${module-name} =
     {
       pkgs,
       lib,
@@ -17,6 +22,8 @@
         ;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [ self.modules.generic.sys-conf ];
 
       options.sys = {

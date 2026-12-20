@@ -1,9 +1,14 @@
-{ inputs, ... }: {
-  flake.modules.hm-darwin.sketchybar =
+{ inputs, ... }:
+let
+  module-name = "sketchybar";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
-      sys-config,
+      osConfig,
       config,
       ...
     }:
@@ -67,6 +72,8 @@
         '';
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.desktop = {
         status-bar.enable = mkOption {
           type = types.bool;
@@ -124,7 +131,7 @@
                 controls = {
                   { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
                 }
-                git_key = "${sys-config.sops.secrets.github-token.path}"
+                git_key = "${osConfig.sops.secrets.github-token.path}"
               ''
               + optionalString theme.enable ''
                 theme = ${safe-theme-name}

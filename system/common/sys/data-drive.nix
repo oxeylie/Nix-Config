@@ -1,10 +1,17 @@
-{ ... }: {
-  flake.modules.generic.data-drive =
+{ ... }:
+let
+  module-name = "data-drive";
+  module-class = "generic";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { lib, ... }:
     let
       inherit (lib) mkOption types;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options = {
         data-drive = {
           enable = mkOption {

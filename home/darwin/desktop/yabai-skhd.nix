@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-darwin.yabai-skhd =
+{ self, ... }:
+let
+  module-name = "yabai-skhd";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -49,16 +54,17 @@
       '';
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.desktop.yabai-skhd.enable = mkOption {
         type = types.bool;
         default = false;
       };
 
       imports = [
-        self.modules.hm-darwin.desktop
-        self.modules.hm-darwin.yabai
-        self.modules.hm-darwin.skhd
-        self.modules.hm-generic.theme
+        self.modules.homeManager.yabai
+        self.modules.homeManager.skhd
+        self.modules.homeManager.theme
       ];
 
       config = mkIf cfg.yabai.enable {

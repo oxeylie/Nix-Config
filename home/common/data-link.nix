@@ -1,15 +1,20 @@
-{ ... }: {
-  flake.modules.hm-generic.data-link =
+{ ... }:
+let
+  module-name = "data-link";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
-      sys-config,
+      osConfig,
       config,
       ...
     }:
     let
       inherit (lib) mkOption types optionalAttrs;
-      inherit (sys-config.lib.file) mkOutOfStoreSymlink;
+      inherit (osConfig.lib.file) mkOutOfStoreSymlink;
       user = config.home.username;
       cfg = config.hm.data-dir;
 
@@ -43,16 +48,18 @@
         ) linkedResources;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.hm = {
         data-dir = {
           enable = mkOption {
             type = types.bool;
-            default = sys-config.sys.data-drive.enable or false;
+            default = osConfig.sys.data-drive.enable or false;
             description = "Enable linking of resources from a given directory";
           };
           path = mkOption {
             type = types.str;
-            default = sys-config.sys.data-drive.path or "";
+            default = osConfig.sys.data-drive.path or "";
             description = "Path of the data-dir";
           };
         };

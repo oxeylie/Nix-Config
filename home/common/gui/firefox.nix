@@ -1,12 +1,20 @@
-{ ... }: {
-  flake.modules.hm-generic.firefox =
-    { config, ... }:
+{ ... }:
+let
+  module-name = "firefox";
+  module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
+    { lib, config, ... }:
     let
+      inherit (lib) mkIf;
       cfg = config.hm;
     in
     {
-      programs.firefox = {
-        enable = cfg.gui.enable;
+      key = "${module-class}-${module-name}";
+
+      config.programs.firefox = mkIf (cfg.gui.enable or true) {
+        enable = true;
         profiles = {
           "default" = {
             id = 0;

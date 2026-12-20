@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.nixos.rpi5-sys-conf =
+{ self, ... }:
+let
+  module-name = "rpi5-sys-conf";
+  module-class = "nixos";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -16,6 +21,8 @@
       cfg = config.sys.rpi5;
     in
     {
+      key = "${module-class}-${module-name}";
+
       import = [
         self.modules.nixos.sys-conf
       ];

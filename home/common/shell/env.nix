@@ -1,10 +1,21 @@
-{ ... }: {
-  flake.modules.hm-generic.shell-env =
-    { pkgs, lib, ... }:
+{ ... }:
+let
+  module-name = "shell-env";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
+    {
+      pkgs,
+      lib,
+      ...
+    }:
     let
       inherit (lib) optionalAttrs mkOption types;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.hm = {
         shell.extraInitContent = mkOption {
           type = types.lines;

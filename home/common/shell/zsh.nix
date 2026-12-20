@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.hm-generic.zsh =
+{ ... }:
+let
+  module-name = "zsh";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -33,6 +38,8 @@
       };
     in
     {
+      key = "${module-class}-${module-name}";
+
       programs.zsh = {
         enable = true;
         initContent = mkMerge [

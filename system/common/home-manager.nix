@@ -1,23 +1,22 @@
 {
+  inputs,
   self,
   lib,
-  inputs,
   ...
 }:
 let
+  module-name = "home-manager";
+	module-class = "generic";
   module =
-    {
-      _class,
-      config,
-      lib,
-      ...
-    }:
+    { _class, lib, ... }:
     let
       inherit (lib) optionals;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [
-        self.modules.generic.sys-config
+        self.modules.generic.sys-conf
       ]
       ++ optionals (_class == "nixos") [ inputs.home-manager.nixosModules.home-manager ]
       ++ optionals (_class == "darwin") [ inputs.home-manager.darwinModules.home-manager ];
@@ -26,15 +25,11 @@ let
         useGlobalPkgs = true;
         useUserPackages = true;
         backupFileExtension = "hmbackup";
-
-        extraSpecialArgs = {
-          sys-config = config;
-        };
       };
     };
 in
 {
   flake.modules = lib.genAttrs [ "darwin" "nixos" ] (_: {
-    home-manager = module;
+    ${module-name} = module;
   });
 }

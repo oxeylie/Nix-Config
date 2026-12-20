@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.generic.sys-pkgs =
+{ self, ... }:
+let
+  module-name = "sys-pkgs";
+  module-class = "generic";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -8,9 +13,11 @@
     }:
     let
       inherit (lib) mkOption types;
-      cfg = config.system-pkgs;
+      cfg = config.sys.pkgs;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.sys.pkgs = {
         additionals.enable = mkOption {
           type = types.bool;

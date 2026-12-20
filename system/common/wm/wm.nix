@@ -1,5 +1,7 @@
 { self, lib, ... }:
 let
+  module-name = "wm";
+	module-class = "generic";
   module =
     {
       _class,
@@ -17,6 +19,8 @@ let
       cfg = config.wm;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports =
         optionals (_class == "nixos") [ self.modules.nixos.plasma ]
         ++ optionals (_class == "darwin") [ self.modules.darwin.yabai ];
@@ -50,6 +54,6 @@ let
 in
 {
   flake.modules = lib.genAttrs [ "darwin" "nixos" ] (_: {
-    wm = module;
+    ${module-name} = module;
   });
 }

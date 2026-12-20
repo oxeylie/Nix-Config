@@ -74,3 +74,9 @@ url = "github:nix-community/nixos-apple-silicon"
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
+
+[inputs.nix-homebrew]
+url = "github:zhaofengli-wip/nix-homebrew"

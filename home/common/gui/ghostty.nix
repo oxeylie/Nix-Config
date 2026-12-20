@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-generic.ghostty =
+{ self, ... }:
+let
+  module-name = "ghostty";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -40,10 +45,12 @@
         '';
     in
     {
-      imports = [ self.modules.hm-generic.theme ];
+      key = "${module-class}-${module-name}";
+
+      imports = [ self.modules.homeManager.theme ];
 
       programs.ghostty = {
-        enable = config.hm.gui;
+        enable = config.hm.gui or true;
         package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
         settings = {
           background-blur = 15;

@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.darwin.wacom-driver =
+{ ... }:
+let
+  module-name = "wacom-driver";
+	module-class = "darwin";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -18,6 +23,8 @@
 
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.services.wacom-driver = {
         enable = mkOption {
           type = types.bool;

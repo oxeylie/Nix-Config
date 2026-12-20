@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-generic.nvim =
+{ self, ... }:
+let
+  module-name = "nvim";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -280,7 +285,9 @@
       ];
     in
     {
-      imports = [ self.modules.hm-generic.theme ];
+      key = "${module-class}-${module-name}";
+
+      imports = [ self.modules.homeManager.theme ];
 
       programs.neovim = {
         enable = true;

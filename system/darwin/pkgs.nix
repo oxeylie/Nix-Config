@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.darwin.sys-pkgs =
+{ self, ... }:
+let
+  module-name = "sys-pkgs";
+  module-class = "darwin";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -11,6 +16,8 @@
       cfg = config.sys.pkgs;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [ self.modules.generic.sys-pkgs ];
 
       config.environment.systemPackages =

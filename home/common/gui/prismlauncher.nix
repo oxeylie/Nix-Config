@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-generic.prismlauncher =
+{ self, ... }:
+let
+  module-name = "prismlauncher";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -48,10 +53,12 @@
         );
     in
     {
-      imports = [ self.modules.hm-generic.home ];
+      key = "${module-class}-${module-name}";
+
+      imports = [ self.modules.homeManager.theme ];
 
       # TODO: replace by programs.prismlauncher + make it a generic module
-      config = mkIf cfg.gui.enable {
+      config = mkIf (cfg.gui.enable or true) {
         programs.prismlauncher = {
           enable = true;
           extraPackages = [ prismlauncher-theme ];

@@ -1,20 +1,27 @@
-{ ... }: {
-  flake.modules.hm-generic.ssh =
+{ ... }:
+let
+  module-name = "ssh";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
-      sys-config,
+      osConfig,
       ...
     }:
     let
       inherit (lib) optionalAttrs;
       inherit (pkgs.stdenv.hostPlatform) isDarwin;
-      inherit (sys-config.sops) secrets;
+      inherit (osConfig.sops) secrets;
       darwinKeychainOption = {
         UseKeychain = "yes";
       };
     in
     {
+      key = "${module-class}-${module-name}";
+
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
@@ -23,7 +30,7 @@
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "server";
-            identityFile = "${secrets."ftn/front-ssh".path}";
+            identityFile = secrets."ftn/ssh-front".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;
@@ -32,7 +39,7 @@
             hostname = "10.0.0.2";
             user = "server";
             proxyJump = "FTN-Server";
-            identityFile = "${secrets."ftn/node-ssh".path}";
+            identityFile = secrets."ftn/ssh-node".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;
@@ -40,7 +47,7 @@
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "camille";
-            identityFile = "${secrets."ftn/front-ssh".path}";
+            identityFile = secrets."ftn/ssh-front".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;

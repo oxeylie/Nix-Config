@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.hm-generic.home =
+{ ... }:
+let
+  module-name = "generic-home";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -11,6 +16,8 @@
       cfg = config.hm;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.hm = {
         gui.enable = mkOption {
           type = types.bool;

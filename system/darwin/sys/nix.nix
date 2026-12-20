@@ -1,11 +1,22 @@
-{ self, ... }: {
-  flake.modules.darwin.nix-conf =
-    { lib, config, ... }:
+{ self, ... }:
+let
+  module-name = "nix-conf";
+  module-class = "darwin";
+in
+{
+  flake.modules.${module-class}.${module-name} =
+    {
+      lib,
+      config,
+      ...
+    }:
     let
       inherit (lib) optionals mkIf;
       cfg = config.nix-conf;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [ self.modules.generic.nix-conf ];
 
       nix.optimise.automatic = optionals cfg.gc.enable true;

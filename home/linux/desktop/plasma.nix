@@ -1,8 +1,13 @@
-{ inputs, ... }: {
-  flake.modules.hm-linux.plasma =
+{ inputs, ... }:
+let
+  module-name = "plasma";
+  module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       lib,
-      sys-conf,
+      osConfig,
       config,
       ...
     }:
@@ -217,8 +222,10 @@
         };
     in
     {
+      key = "${module-class}-${module-name}";
+
       # Guard import of options behind availability of plasma
-      imports = optionals ((sys-conf ? plasma.enable) && sys-conf.plasma.enable) [
+      imports = optionals ((osConfig ? plasma.enable) && osConfig.plasma.enable) [
         inputs.plasma-manager.homeModules.plasma-manager
       ];
 

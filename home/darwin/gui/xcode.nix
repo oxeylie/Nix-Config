@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.hm-darwin.xcode =
+{ ... }:
+let
+  module-name = "xcode";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -235,6 +240,8 @@
         '';
     in
     {
+      key = "${module-class}-${module-name}";
+
       home.file = optionalAttrs theme.enable {
         "Library/Developer/Xcode/UserData/FontAndColorThemes".source =
           pkgs.writeTextDir "Custom Theme.xccolortheme" xcode-theme;

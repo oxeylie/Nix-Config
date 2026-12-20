@@ -1,10 +1,17 @@
-{ ... }: {
-  flake.modules.generic.theme =
+{ ... }:
+let
+  module-name = "theme";
+  module-class = "generic";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { lib, ... }:
     let
       inherit (lib) mkOption types;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.theme = {
         enable = mkOption {
           type = types.bool;

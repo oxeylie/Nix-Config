@@ -11,6 +11,7 @@ let
     config.allowUnfree = true;
     overlays = [ self.overlays.default ];
   };
+  module-name = "pkgs";
 in
 {
   options.pkgs-overlays = mkOption {
@@ -32,7 +33,8 @@ in
         _module.args.pkgs = pkgs;
       };
 
-    flake.modules.generic.pkgs = {
+    flake.modules.generic.${module-name} = { _class, ... }: {
+      key = "${_class}-${module-name}";
       nixpkgs = pkgs-config;
     };
   };

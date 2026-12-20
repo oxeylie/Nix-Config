@@ -1,9 +1,14 @@
-{ ... }: {
-  flake.modules.hm-darwin.skhd =
+{ ... }:
+let
+  module-name = "skhd";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
-      sys-config,
+      osConfig,
       config,
       ...
     }:
@@ -20,6 +25,8 @@
       configFile = pkgs.writeText "skhdrc" cfg.config;
     in
     {
+      key = "${module-class}-${module-name}";
+
       options = {
         services.skhd = {
           enable = mkOption {
@@ -53,7 +60,7 @@
             ];
             KeepAlive = true;
             RunAtLoad = true;
-            EnvironmentVariables.PATH = "${cfg.package}/bin:${sys-config.environment.systemPath}";
+            EnvironmentVariables.PATH = "${cfg.package}/bin:${osConfig.environment.systemPath}";
           };
         };
       };

@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.hm-linux.home =
+{ self, ... }:
+let
+  module-name = "linux-home";
+	module-class = "homeManager";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -10,7 +15,9 @@
       inherit (lib) optionals;
     in
     {
-      imports = [ self.modules.hm-generic.fastfetch ];
+      key = "${module-class}-${module-name}";
+
+      imports = [ self.modules.homeManager.fastfetch ];
 
       hm.fastfetch.os-string = ''|\|ixOS  '';
 

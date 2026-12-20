@@ -1,5 +1,10 @@
-{ self, inputs, ... }: {
-  flake.modules.nixos.asahi-sys-conf =
+{ self, inputs, ... }:
+let
+  module-name = "asahi-sys-conf";
+	module-class = "nixos";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -16,6 +21,8 @@
       cfg = config.sys.asahi;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [
         "${inputs.nixos-apple-silicon}/default.nix"
         self.modules.nixos.sys-conf

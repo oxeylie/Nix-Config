@@ -1,7 +1,14 @@
-{ self, ... }: {
-  flake.modules.nixos.sys-conf =
+{ self, ... }:
+let
+  module-name = "sys-conf";
+  module-class = "nixos";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { pkgs, config, ... }:
     {
+      key = "${module-class}-${module-name}";
+
       import = [
         self.modules.generic.sys-conf
       ];

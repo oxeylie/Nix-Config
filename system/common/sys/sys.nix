@@ -1,5 +1,10 @@
-{ ... }: {
-  flake.modules.generic.sys-conf =
+{ self, ... }:
+let
+  module-name = "sys-conf";
+  module-class = "generic";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -12,6 +17,8 @@
       capitalize = str: lib.toUpper (builtins.substring 0 1 str) + (builtins.substring 1 (-1) str);
     in
     {
+      key = "${module-class}-${module-name}";
+
       options.sys = {
         main-user = mkOption {
           type = types.str;
@@ -23,7 +30,6 @@
       config = {
         services.openssh = {
           enable = true;
-          allowSFTP = true;
         };
 
         programs.zsh.enable = true;

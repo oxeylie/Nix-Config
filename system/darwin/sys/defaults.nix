@@ -1,5 +1,10 @@
-{ self, ... }: {
-  flake.modules.darwin.defaults =
+{ self, ... }:
+let
+  module-name = "defaults";
+  module-class = "darwin";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     {
       pkgs,
       lib,
@@ -14,9 +19,11 @@
         mkAfter
         mkIf
         ;
-      cfg = config.sys;
+      cfg = config;
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports = [
         self.modules.darwin.sys-conf
         self.modules.generic.theme
@@ -30,7 +37,7 @@
         };
       };
 
-      config = mkIf cfg.defaults.enable {
+      config = mkIf cfg.sys.defaults.enable {
         # TODO: this should be moved to HM
         system.defaults = {
           # Appearance
@@ -39,8 +46,8 @@
             # _HIHideMenuBar = config.home-manager.users.camille.programs.sketchybar.enable;
           }
           // lib.optionalAttrs cfg.theme.enable {
-            AppleIconAppearanceTheme = if (cfg.theme == "dark") then "RegularDark" else null;
-            AppleInterfaceStyle = if (cfg.theme == "dark") then "Dark" else null;
+            AppleIconAppearanceTheme = if (cfg.theme.polarity == "dark") then "RegularDark" else null;
+            AppleInterfaceStyle = if (cfg.theme.polarity == "dark") then "Dark" else null;
           };
 
           # Gestures
@@ -87,7 +94,7 @@
             wvous-tr-corner = 14; # Quick Note
             wvous-tl-corner = 5; # Screen Saver
             wvous-br-corner = 4; # Desktop
-            persistant-apps =
+            persistent-apps =
               let
                 xcode-path = lib.lists.findFirst (path: builtins.pathExists path) null [
                   "/Applications/Xcode-beta.app"

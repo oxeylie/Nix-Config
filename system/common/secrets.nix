@@ -1,39 +1,61 @@
 {
-  self,
-  lib,
   inputs,
+  lib,
+  config,
   ...
 }:
 let
+  flake-resources = config.lib.resources;
+
+  module-name = "secrets";
+  module-class = "generic";
   module =
     {
       _class,
-      config,
+      pkgs,
       lib,
+      config,
       ...
     }:
     let
       inherit (lib) optionals traceValFn;
 
-      env-path = builtins.getEnv "SOPS_KEY_FILE";
-      sops-key-path =
-        if env-path != "" then
-          traceValFn (v: "Info: SOPS keyFile set to: ${v}") env-path
-        else
-          builtins.trace "Error: No/Empty $SOPS_KEY_FILE env-var, it might mean this flake is evaluated as --pure. This will fail upon rebuild." "~/.sops-key";
+      mkSecretForUser = user: {
+        mode = "0440";
+        owner = config.user.user.${user}.name;
+      };
+      mkPasswordForUser = user: { neededForUsers = true; };
+
+      envKeyPath = builtins.getEnv "SOPS_KEY_FILE";
+      infoMsg = (v: "Info: SOPS keyFile set to: ${v}");
+      errorMsg = (v: "Error: Empty $SOPS_KEY_FILE env-var, keyFile defaults to: ${v}");
+      keyFile =
+        if envKeyPath != "" then traceValFn infoMsg envKeyPath else traceValFn errorMsg "~/.sops-key";
     in
     {
+      key = "${module-class}-${module-name}";
+
       imports =
-        optionals (_class == "nixos") [ inputs.sops-nix.nixosModules.sops-nix ]
-        ++ optionals (_class == "darwin") [ inputs.sops-nix.darwinModules.sops-nix ];
+        optionals (_class == "nixos") [ inputs.sops-nix.nixosModules.sops ]
+        ++ optionals (_class == "darwin") [ inputs.sops-nix.darwinModules.sops ];
+
+      environment.systemPackages = [ pkgs.sops ];
 
       sops = {
-        # TODO: Complete this
+        defaultSopsFile = "${flake-resources.secrets}/secrets.yaml";
+        age = { inherit keyFile; };
+        secrets = {
+          "ftn/ssh-front" = mkSecretForUser "camille";
+          "ftn/ssh-node" = mkSecretForUser "camille";
+          "camille/ssh-id" = mkSecretForUser "camille";
+          "camille/github-token" = mkSecretForUser "camille";
+          "camille/password" = mkPasswordForUser "camille";
+        };
       };
     };
 in
 {
   flake.modules = lib.genAttrs [ "darwin" "nixos" ] (_: {
-    secrets = module;
+    ${module-name} = module;
   });
 }

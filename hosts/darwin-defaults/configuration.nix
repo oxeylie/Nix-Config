@@ -1,12 +1,20 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  lib,
+  config,
+  ...
+}:
 let
-  inherit (inputs.nixpkgs) lib;
+  inherit (inputs.nix-darwin.lib) darwinSystem;
+  inherit (config.lib.configurations) attrsForAllMatchingSystems;
 in
 {
   flake.modules.darwin.minimal-config = { ... }: {
     imports = with self.modules; [
       generic.pkgs
       generic.theme
+      darwin.secrets
       darwin.sys-conf
       darwin.sys-pkgs
       darwin.nix-conf
@@ -15,16 +23,16 @@ in
     ];
 
     home-manager.users."camille".imports = with self.modules; [
-      hm-generic.home
-      hm-generic.ssh
-      hm-generic.btop
-      hm-generic.fastfetch
-      hm-generic.git
-      hm-generic.nvim
-      hm-generic.ghostty
-      hm-generic.zsh
-      hm-generic.theme
-      hm-darwin.home
+      homeManager.generic-home
+      homeManager.darwin-home
+      homeManager.ssh
+      homeManager.btop
+      homeManager.fastfetch
+      homeManager.git
+      homeManager.nvim
+      homeManager.ghostty
+      homeManager.zsh
+      homeManager.theme
     ];
   };
 
@@ -34,19 +42,34 @@ in
       darwin.minimal-config # We base ourselves from minimal module
       darwin.wm
       darwin.homebrew
+      darwin.wacom-driver
     ];
 
     home-manager.users."camille".imports = with self.modules; [
-      hm-generic.prismlauncher
-      hm-generic.alacritty
-      hm-generic.firefox
-      hm-generic.direnv
-      hm-generic.shell-env
-      hm-generic.data-link
-      hm-darwin.desktop
-      hm-darwin.dotfiles
+      homeManager.darwin-dotfiles
+      homeManager.prismlauncher
+      homeManager.alacritty
+      homeManager.firefox
+      homeManager.direnv
+      homeManager.shell-env
+      homeManager.data-link
+      # homeManager.desktop
     ];
   };
 
-  flake.darwinConfigurations.default = { };
+  flake.darwinConfigurations =
+    attrsForAllMatchingSystems "minimal" (v: lib.hasInfix "darwin" v) (
+      system:
+      darwinSystem {
+        inherit system;
+        modules = [ self.modules.darwin.minimal-config ];
+      }
+    )
+    // attrsForAllMatchingSystems "full" (v: lib.hasInfix "darwin" v) (
+      system:
+      darwinSystem {
+        inherit system;
+        modules = [ self.modules.darwin.full-config ];
+      }
+    );
 }

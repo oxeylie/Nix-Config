@@ -1,13 +1,18 @@
-{ self, ... }: {
-  flake.modules.generic.nix-conf =
+{ self, ... }:
+let
+  module-name = "nix-conf";
+  module-class = "generic";
+in
+{
+  flake.modules.${module-class}.${module-name} =
     { config, lib, ... }:
     let
       inherit (lib) mkOption types;
     in
     {
-      imports = [
-        self.modules.generic.sys-conf
-      ];
+      key = "${module-class}-${module-name}";
+
+      imports = [ self.modules.generic.sys-conf ];
 
       options.nix-conf = {
         gc.enable = mkOption {
