@@ -7,6 +7,6 @@
     {
       imports = [ self.modules.generic.theme ];
 
-      theme = mkIf (sys-config ? theme) (mkDefault sys-config.theme);
+      config.theme = mkIf (sys-config ? theme) (mkDefault sys-config.theme);
     };
 }

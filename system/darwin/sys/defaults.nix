@@ -30,8 +30,9 @@
         };
       };
 
-      config = {
-        system.defaults = lib.mkIf cfg.defaults.enable {
+      config = mkIf cfg.defaults.enable {
+        # TODO: this should be moved to HM
+        system.defaults = {
           # Appearance
           NSGlobalDomain = {
             AppleICUForce24HourTime = true;
@@ -169,7 +170,6 @@
           };
         };
 
-        # Activation scripts
         system.activationScripts.defaults.text = mkAfter (
           optionalString config.theme.enable (
             # Reset hardware accent

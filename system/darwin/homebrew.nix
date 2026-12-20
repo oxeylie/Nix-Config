@@ -13,7 +13,10 @@
       cfg = config.sys.homebrew;
     in
     {
-      imports = [ self.modules.genric.sys-conf ];
+      imports = [
+        inputs.nix-homebrew.darwinModules.nix-homebrew
+        self.modules.genric.sys-conf
+      ];
 
       options.sys.homebrew = {
         enable = mkOption {

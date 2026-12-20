@@ -1,12 +1,18 @@
-{ ... }: {
+{ inputs, ... }: {
   flake.modules.hm-linux.plasma =
     {
       lib,
+      sys-conf,
       config,
       ...
     }:
     let
-      inherit (lib) mkOption types mkIf;
+      inherit (lib)
+        mkOption
+        types
+        mkIf
+        optionals
+        ;
       cfg = config.desktop;
       theme = config.theme;
       theme-lib = config.lib.theme;
@@ -211,6 +217,11 @@
         };
     in
     {
+      # Guard import of options behind availability of plasma
+      imports = optionals ((sys-conf ? plasma.enable) && sys-conf.plasma.enable) [
+        inputs.plasma-manager.homeModules.plasma-manager
+      ];
+
       options.desktop = {
         plasma.enable = mkOption {
           type = types.bool;

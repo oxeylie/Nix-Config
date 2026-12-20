@@ -71,3 +71,6 @@ url = "github:nix-community/home-manager"
 
 [inputs.nixos-apple-silicon]
 url = "github:nix-community/nixos-apple-silicon"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"

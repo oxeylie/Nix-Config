@@ -3,11 +3,9 @@ let
   inherit (lib) mkOption types;
 in
 {
-  options = {
-    lib = mkOption {
-      default = { };
-      type = types.attrsOf types.attrs;
-      description = "This option allows modules to define helper functions, constants, etc.";
-    };
+  options.lib = mkOption {
+    default = { };
+    type = types.attrsOf types.attrs;
+    description = "This option allows modules to define helper functions, constants, etc.";
   };
 }

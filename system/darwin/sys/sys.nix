@@ -17,10 +17,7 @@
         ;
     in
     {
-      imports = [
-        self.modules.generic.sys-conf
-        self.modules.generic.data-drive
-      ];
+      imports = [ self.modules.generic.sys-conf ];
 
       options.sys = {
         darwin.enable = mkOption {
@@ -82,7 +79,7 @@
               ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
             done
           ''
-          + optionalString cfg.data-drive.enable ''
+          + optionalString ((cfg ? data-drive.enable) && cfg.data-drive.enable) ''
             rm -rf /Applications/External\ Apps
             mkdir -p /Applications/External\ Apps
             find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |

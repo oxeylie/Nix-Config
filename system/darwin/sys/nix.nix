@@ -6,9 +6,7 @@
       cfg = config.nix-conf;
     in
     {
-      imports = [
-        self.modules.generic.nix-conf
-      ];
+      imports = [ self.modules.generic.nix-conf ];
 
       nix.optimise.automatic = optionals cfg.gc.enable true;
       nix.optimise.interval = mkIf cfg.gc.enable { Weekday = 1; };

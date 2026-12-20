@@ -36,7 +36,7 @@
         };
       };
 
-      config = {
+      config = mkIf cfg.enable {
         system.activationScripts.postActivation.text = lib.mkAfter (
           lib.concatStringsSep "\n" [
             (link-script "/Library/Frameworks/WacomMultiTouch.framework")
@@ -46,15 +46,13 @@
           ]
         );
 
-        environment.systemPackages = mkIf cfg.enable [
+        environment.systemPackages = [
           cfg.package
         ];
 
-        launchd.agents."wacom-pentablet-driver" = mkIf cfg.enable {
+        launchd.agents."wacom-pentablet-driver" = {
           command = "'${cfg.package}/Library/Application Support/Tablet/PenTabletDriver.app/Contents/MacOS/PenTabletDriver'";
-          environment = {
-            "RUN_WITH_LAUNCHD" = "1";
-          };
+          environment.RUN_WITH_LAUNCHD = "1";
           serviceConfig = {
             Label = "com.wacom.pentablet";
             LimitLoadToSessionType = [

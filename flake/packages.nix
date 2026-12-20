@@ -16,6 +16,7 @@ in
   options.pkgs-overlays = mkOption {
     type = types.listOf types.raw;
     default = [ ];
+    description = "Overlays for pkgs in flake";
   };
 
   config = {

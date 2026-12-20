@@ -19,7 +19,7 @@ let
       imports = [
         self.modules.generic.sys-config
       ]
-      ++ optionals (_class == "nixos") [ inputs.home-manager.darwinModules.home-manager ]
+      ++ optionals (_class == "nixos") [ inputs.home-manager.nixosModules.home-manager ]
       ++ optionals (_class == "darwin") [ inputs.home-manager.darwinModules.home-manager ];
 
       config.home-manager = {
@@ -30,11 +30,6 @@ let
         extraSpecialArgs = {
           sys-config = config;
         };
-
-        sharedModules = optionals ((config ? plasma.enable) && (config.plasma.enable == true)) [
-          inputs.plasma-manager.homeModules.plasma-manager
-        ];
-        # users.${config.sys.main-user}.imports = [ ];
       };
     };
 in

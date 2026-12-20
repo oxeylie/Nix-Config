@@ -7,7 +7,9 @@
       ...
     }:
     let
+      inherit (lib) optionalAttrs;
       inherit (pkgs.stdenv.hostPlatform) isDarwin;
+      inherit (sys-config.sops) secrets;
       darwinKeychainOption = {
         UseKeychain = "yes";
       };
@@ -21,27 +23,27 @@
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "server";
-            identityFile = "${sys-config.sops.secrets."ftn/front-ssh".path}";
+            identityFile = "${secrets."ftn/front-ssh".path}";
             addKeysToAgent = "yes";
           }
-          // lib.optionalAttrs isDarwin darwinKeychainOption;
+          // optionalAttrs isDarwin darwinKeychainOption;
           FTN-Server-Node = {
             port = 22;
             hostname = "10.0.0.2";
             user = "server";
             proxyJump = "FTN-Server";
-            identityFile = "${sys-config.sops.secrets."ftn/node-ssh".path}";
+            identityFile = "${secrets."ftn/node-ssh".path}";
             addKeysToAgent = "yes";
           }
-          // lib.optionalAttrs isDarwin darwinKeychainOption;
+          // optionalAttrs isDarwin darwinKeychainOption;
           FTN-Camille = {
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "camille";
-            identityFile = "${sys-config.sops.secrets."ftn/front-ssh".path}";
+            identityFile = "${secrets."ftn/front-ssh".path}";
             addKeysToAgent = "yes";
           }
-          // lib.optionalAttrs isDarwin darwinKeychainOption;
+          // optionalAttrs isDarwin darwinKeychainOption;
           "*" = {
             forwardAgent = false;
             serverAliveInterval = 0;
