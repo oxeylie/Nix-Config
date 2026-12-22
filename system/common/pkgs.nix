@@ -39,6 +39,7 @@ in
           neovim
           gcc
           htop
+          tack
         ]
         ++ lib.optionals cfg.additionals.enable [
           bindfs
