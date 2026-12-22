@@ -1,7 +1,7 @@
 { ... }:
 let
   module-name = "yabai";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =
@@ -59,7 +59,7 @@ in
       };
 
       config = mkIf cfg.enable {
-				home.packages = [ pkgs.yabai ];
+        home.packages = [ pkgs.yabai ];
 
         launchd.agents.yabai = {
           inherit (cfg) enable;

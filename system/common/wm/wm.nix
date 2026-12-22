@@ -1,7 +1,7 @@
 { self, lib, ... }:
 let
   module-name = "wm";
-	module-class = "generic";
+  module-class = "generic";
   module =
     {
       _class,

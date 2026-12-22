@@ -1,7 +1,7 @@
 { ... }:
 let
   module-name = "ssh";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =

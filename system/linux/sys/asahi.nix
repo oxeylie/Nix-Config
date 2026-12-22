@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 let
   module-name = "asahi-sys-conf";
-	module-class = "nixos";
+  module-class = "nixos";
 in
 {
   flake.modules.${module-class}.${module-name} =

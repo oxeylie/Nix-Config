@@ -55,7 +55,7 @@ in
       homeManager.direnv
       homeManager.shell-env
       homeManager.data-link
-			homeManager.sketchybar
+      homeManager.sketchybar
       homeManager.desktop
     ];
   };

@@ -1,7 +1,7 @@
 { self, ... }:
 let
   module-name = "ghostty";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =

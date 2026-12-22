@@ -17,7 +17,7 @@ in
           "${flake-resources.resources}/make-symLink.workflow";
       };
 
-		# home.activation.externalDriveLinks = lib.hm.dag.entryAfter [
+      # home.activation.externalDriveLinks = lib.hm.dag.entryAfter [
       #   "writeBoundary"
       # ] ''ln -sfn "$HOME/.clang-format" "$HOME/Projects/.clang-format"'';
     };

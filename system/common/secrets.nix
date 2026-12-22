@@ -30,7 +30,10 @@ let
       infoMsg = (v: "Info: SOPS keyFile set to: ${v}");
       errorMsg = (v: "Error: Empty $SOPS_KEY_FILE env-var, keyFile defaults to: ${v}");
       keyFile =
-        if envKeyPath != "" then traceValFn infoMsg envKeyPath else traceValFn errorMsg "${config.users.users.${config.sys.main-user}.home}/.sops-key";
+        if envKeyPath != "" then
+          traceValFn infoMsg envKeyPath
+        else
+          traceValFn errorMsg "${config.users.users.${config.sys.main-user}.home}/.sops-key";
     in
     {
       key = "${module-class}-${module-name}";

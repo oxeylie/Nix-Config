@@ -1,7 +1,7 @@
 { ... }:
 let
   module-name = "zsh";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =

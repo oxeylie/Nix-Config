@@ -1,7 +1,7 @@
 { ... }:
 let
   module-name = "wacom-driver";
-	module-class = "darwin";
+  module-class = "darwin";
 in
 {
   flake.modules.${module-class}.${module-name} =
