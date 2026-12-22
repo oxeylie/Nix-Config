@@ -31,24 +31,28 @@ in
         };
       };
 
-      config.environment.systemPackages =
-        with pkgs;
-        [
-          git
-          screen
-          neovim
-          gcc
-          htop
-          tack
-        ]
-        ++ lib.optionals cfg.additionals.enable [
-          bindfs
-          sshfs
-          ntfs3g
-          dislocker
-        ]
-        ++ lib.optionals cfg.gui.enable [
-          alacritty
-        ];
+      config = {
+        environment.systemPackages =
+          with pkgs;
+          [
+            git
+            screen
+            neovim
+            gcc
+            htop
+            tack
+          ]
+          ++ lib.optionals cfg.additionals.enable [
+            bindfs
+            sshfs
+            ntfs3g
+            dislocker
+          ]
+          ++ lib.optionals cfg.gui.enable [
+            alacritty
+          ];
+
+        fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
+      };
     };
 }

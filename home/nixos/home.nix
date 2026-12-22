@@ -1,6 +1,6 @@
 { self, ... }:
 let
-  module-name = "linux-home";
+  module-name = "nixos-home";
   module-class = "homeManager";
 in
 {

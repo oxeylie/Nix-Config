@@ -83,11 +83,7 @@ in
       };
 
       config = mkIf cfg.enable {
-        home.packages = with pkgs; [
-          sketchybar-app-font
-          menubar-cli
-          ft-haptic
-        ];
+        home.packages = with pkgs; [ sketchybar-app-font ];
 
         programs.sketchybar = {
           enable = true;
@@ -123,9 +119,9 @@ in
               }
               local system_menu_host
               if tonumber(os_version[1]) >= 27 then 
-              	system_menu_host = "com.apple.MenuBarAgent"
+                system_menu_host = "com.apple.MenuBarAgent"
               else 
-              	system_menu_host = "com.apple.controlcenter"
+                system_menu_host = "com.apple.controlcenter"
               end
               controls = {
                 { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
@@ -139,8 +135,6 @@ in
           )}";
         };
         desktop = optionalAttrs (config.desktop ? padding.bar-top) { padding.bar-top = 38; };
-      }
-
-      ;
+      };
     };
 }

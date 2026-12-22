@@ -25,6 +25,9 @@ in
       config = {
         nix = {
           enable = true;
+
+          registry.system.flake = self;
+
           settings = {
             experimental-features = [
               "nix-command"
@@ -35,6 +38,7 @@ in
               "root"
             ];
           };
+
           gc.options = "--delete-older-than 15d";
         };
 

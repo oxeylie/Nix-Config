@@ -83,7 +83,6 @@ in
               find ${env}/Applications -maxdepth 1 -type l -exec readlink '{}' + |
               while read -r src; do
                 app_name=$(basename "$src")
-                echo "copying $src" >&2
                 ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
               done
             ''
@@ -93,7 +92,6 @@ in
               find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
               while read -r src; do
                 app_name=$(basename "$src")
-                echo "copying $src" >&2
                 ${lib.getExe pkgs.mkalias} "$src" "/Applications/External Apps/$app_name"
               done
             ''
