@@ -50,7 +50,7 @@ in
       imports = [ self.modules.homeManager.theme ];
 
       programs.ghostty = {
-        enable = config.hm.gui or true;
+        enable = config.hm.gui.enable or true;
         package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
         settings = {
           background-blur = 15;

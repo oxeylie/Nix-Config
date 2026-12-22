@@ -1,7 +1,7 @@
 { ... }:
 let
   module-name = "generic-home";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =
@@ -42,6 +42,8 @@ in
           ++ optionals cfg.gui.enable [
             audacity
           ];
+
+        home.stateVersion = "27.05";
       };
     };
 }

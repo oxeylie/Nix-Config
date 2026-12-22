@@ -80,3 +80,43 @@ url = "github:nix-darwin/nix-darwin"
 
 [inputs.nix-homebrew]
 url = "github:zhaofengli-wip/nix-homebrew"
+
+# Homebrew taps
+[groups.homebrew-taps]
+type = "fetch"
+
+[inputs.homebrew-taps.homebrew-core]
+url = "github:homebrew/homebrew-core"
+
+[inputs.homebrew-taps.homebrew-cask]
+url = "github:homebrew/homebrew-cask"
+
+[inputs.homebrew-taps.homebrew-bundle]
+url = "github:homebrew/homebrew-bundle"
+
+[inputs.homebrew-taps.homebrew-fuse]
+url = "github:gromgit/homebrew-fuse"
+
+[inputs.homebrew-taps.homebrew-betterdisplay]
+url = "github:waydabber/homebrew-betterdisplay"
+
+[inputs.homebrew-taps.homebrew-sirakugir]
+url = "github:Sikarugir-App/homebrew-sikarugir"
+
+[inputs.homebrew-taps.homebrew-keith]
+url = "github:keith/homebrew-formulae"
+
+[inputs.homebrew-taps.homebrew-deskflow]
+url = "github:deskflow/homebrew-tap"
+
+[inputs.homebrew-taps.homebrew-sill]
+url = "github:saffsanity/homebrew-sill"
+
+[inputs.homebrew-taps.homebrew-anylinuxfs]
+url = "github:nohajc/homebrew-anylinuxfs"
+
+[inputs.homebrew-taps.homebrew-airwave]
+url = "github:sallliisa/homebrew-airwave"
+
+[inputs.sketchybar-config]
+url = "github:oxeylie/sketchybar-config/lua-port"

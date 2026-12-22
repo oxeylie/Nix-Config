@@ -1,7 +1,7 @@
 { self, ... }:
 let
   module-name = "desktop";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.homeManager.${module-name} =
@@ -59,7 +59,13 @@ in
               name:
               mkOption {
                 type = types.int;
-                default = if (lib.hasInfix "bar" name) then 0 else 5;
+                default =
+                  if (lib.hasInfix "bar" name) then
+                    0
+                  else if (lib.hasInfix "window" name) then
+                    4
+                  else
+                    6;
                 description = "Set padding in pixels";
               }
             );

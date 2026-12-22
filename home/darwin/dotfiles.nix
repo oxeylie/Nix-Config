@@ -6,7 +6,7 @@ let
 in
 {
   flake.modules.${module-class}.${module-name} =
-    { lib, ... }:
+    { ... }:
     {
       key = "${module-class}-${module-name}";
 
@@ -17,8 +17,8 @@ in
           "${flake-resources.resources}/make-symLink.workflow";
       };
 
-      home.activation.externalDriveLinks = lib.hm.dag.entryAfter [
-        "writeBoundary"
-      ] ''ln -sfn "$HOME/.clang-format" "$HOME/Projects/.clang-format"'';
+		# home.activation.externalDriveLinks = lib.hm.dag.entryAfter [
+      #   "writeBoundary"
+      # ] ''ln -sfn "$HOME/.clang-format" "$HOME/Projects/.clang-format"'';
     };
 }

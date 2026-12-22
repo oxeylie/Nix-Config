@@ -6,7 +6,7 @@
 }:
 let
   module-name = "home-manager";
-	module-class = "generic";
+  module-class = "generic";
   module =
     { _class, lib, ... }:
     let

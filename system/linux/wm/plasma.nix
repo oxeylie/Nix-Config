@@ -23,6 +23,7 @@ in
           type = types.bool;
           default = false;
         };
+        # TODO: implment underlying config for this option
         additionals.enable = mkOption {
           type = types.bool;
           default = true;

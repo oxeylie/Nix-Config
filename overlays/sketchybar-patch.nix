@@ -12,7 +12,7 @@ in
 {
   pkgs-overlays = [
     (final: prev: {
-      sketchybar = prev.sketchybar.overrideAttrs (old: new-attrs { inherit prev old; });
+      sketchybar = prev.sketchybar.overrideAttrs (old: new-attrs { inherit old; });
     })
   ];
 }

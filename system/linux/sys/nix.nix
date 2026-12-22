@@ -8,7 +8,7 @@ in
     { lib, config, ... }:
     let
       inherit (lib) optionals;
-      cfg = config.nix-conf;
+      cfg = config.sys.nix;
     in
     {
       key = "${module-class}-${module-name}";

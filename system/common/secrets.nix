@@ -21,8 +21,8 @@ let
       inherit (lib) optionals traceValFn;
 
       mkSecretForUser = user: {
-        mode = "0440";
-        owner = config.user.user.${user}.name;
+        mode = "0400";
+        owner = config.users.users.${user}.name;
       };
       mkPasswordForUser = user: { neededForUsers = true; };
 
@@ -30,7 +30,7 @@ let
       infoMsg = (v: "Info: SOPS keyFile set to: ${v}");
       errorMsg = (v: "Error: Empty $SOPS_KEY_FILE env-var, keyFile defaults to: ${v}");
       keyFile =
-        if envKeyPath != "" then traceValFn infoMsg envKeyPath else traceValFn errorMsg "~/.sops-key";
+        if envKeyPath != "" then traceValFn infoMsg envKeyPath else traceValFn errorMsg "${config.users.users.${config.sys.main-user}.home}/.sops-key";
     in
     {
       key = "${module-class}-${module-name}";

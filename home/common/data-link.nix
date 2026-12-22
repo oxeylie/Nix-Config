@@ -14,7 +14,7 @@ in
     }:
     let
       inherit (lib) mkOption types optionalAttrs;
-      inherit (osConfig.lib.file) mkOutOfStoreSymlink;
+      inherit (config.lib.file) mkOutOfStoreSymlink;
       user = config.home.username;
       cfg = config.hm.data-dir;
 

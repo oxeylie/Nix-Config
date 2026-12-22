@@ -1,7 +1,7 @@
 { self, ... }:
 let
   module-name = "sys-conf";
-	module-class = "darwin";
+  module-class = "darwin";
 in
 {
   flake.modules.darwin.${module-name} =
@@ -74,28 +74,30 @@ in
               pathsToLink = [ "/Applications" ];
             };
           in
-          mkForce ''
-            # Set up applications.
-            echo "setting up /Applications..." >&2
-            rm -rf /Applications/Nix\ Apps
-            mkdir -p /Applications/Nix\ Apps
-            find ${env}/Applications -maxdepth 1 -type l -exec readlink '{}' + |
-            while read -r src; do
-              app_name=$(basename "$src")
-              echo "copying $src" >&2
-              ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
-            done
-          ''
-          + optionalString ((cfg ? data-drive.enable) && cfg.data-drive.enable) ''
-            rm -rf /Applications/External\ Apps
-            mkdir -p /Applications/External\ Apps
-            find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
-            while read -r src; do
-              app_name=$(basename "$src")
-              echo "copying $src" >&2
-              ${lib.getExe pkgs.mkalias} "$src" "/Applications/External Apps/$app_name"
-            done
-          '';
+          mkForce (
+            ''
+              # Set up applications.
+              echo "setting up /Applications..." >&2
+              rm -rf /Applications/Nix\ Apps
+              mkdir -p /Applications/Nix\ Apps
+              find ${env}/Applications -maxdepth 1 -type l -exec readlink '{}' + |
+              while read -r src; do
+                app_name=$(basename "$src")
+                echo "copying $src" >&2
+                ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
+              done
+            ''
+            + optionalString ((cfg ? data-drive.enable) && cfg.data-drive.enable) ''
+              rm -rf /Applications/External\ Apps
+              mkdir -p /Applications/External\ Apps
+              find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
+              while read -r src; do
+                app_name=$(basename "$src")
+                echo "copying $src" >&2
+                ${lib.getExe pkgs.mkalias} "$src" "/Applications/External Apps/$app_name"
+              done
+            ''
+          );
 
         system.activationScripts.postActivation.text = lib.mkAfter ''
           echo -e "Running postActivation scripts…" >&2

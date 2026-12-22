@@ -1,7 +1,7 @@
 { self, ... }:
 let
   module-name = "nvim";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =
@@ -43,18 +43,18 @@ in
           name = "nvim-treesitter";
           extraLua = ''
             vim.treesitter.query.set('asm', 'highlights', [[
-            		((ident) @variable)
-            		((label) @comment)
-            		((meta_ident) @function.builtin)
-            		((instruction kind: (word) @keyword.function))
-            		((reg) @parameter)
-            		((int) @number)
-            		((float) @float)
-            		((string) @string)
-            		((ptr) @variable)
-            		((tc_infix op: _ @operator))
-            		((line_comment) @comment)
-            		((block_comment) @comment)
+                ((ident) @variable)
+                ((label) @comment)
+                ((meta_ident) @function.builtin)
+                ((instruction kind: (word) @keyword.function))
+                ((reg) @parameter)
+                ((int) @number)
+                ((float) @float)
+                ((string) @string)
+                ((ptr) @variable)
+                ((tc_infix op: _ @operator))
+                ((line_comment) @comment)
+                ((block_comment) @comment)
             ]])
             vim.api.nvim_create_autocmd('FileType', {
               pattern = { 'javascript', 'nix', 'lua', 'c', 'asm', 'bash', 'json', 'html', 'css', 'markdown' },
@@ -164,14 +164,13 @@ in
           package = pkgs.nixd;
           luaOptions = ''
             {
-            	cmd = { 'nixd' },
-            	filetypes = { 'nix' },
-            	capabilities = vim.lsp.protocol.make_client_capabilities(),
+              cmd = { 'nixd' },
+              filetypes = { 'nix' },
+              capabilities = vim.lsp.protocol.make_client_capabilities(),
               settings = {
                 nixd = {
-                  nixpkgs = {
-                    expr = 'import <nixpkgs> {}',
-                  },
+                  nixpkgs = { expr = 'import <nixpkgs> {}', },
+                  formatting = { command = { '${lib.getExe pkgs.nixfmt}' } },
                 },
               },
             }
@@ -182,10 +181,10 @@ in
           package = pkgs.clang-tools;
           luaOptions = ''
             {
-            	cmd = { 'clangd' },
-            	filetypes = { 'c', 'cpp', 'objc' },
-            	capabilities = vim.lsp.protocol.make_client_capabilities(),  
-            	root_dir = function(bufnr, on_dir)
+              cmd = { 'clangd' },
+              filetypes = { 'c', 'cpp', 'objc' },
+              capabilities = vim.lsp.protocol.make_client_capabilities(),  
+              root_dir = function(bufnr, on_dir)
                 local fname = vim.api.nvim_buf_get_name(bufnr)
                 on_dir(vim.fs.dirname(vim.fs.find('compile_commands.json', { path = fname, upward = true })[1])
                  or vim.fs.dirname(fname))
@@ -215,9 +214,7 @@ in
       nvim-keymaps = ''
         vim.g.mapleader = " "
         vim.keymap.set("n","<leader>ft", "<cmd>Neotree toggle<cr>" )
-        vim.keymap.set('n',"gf", vim.lsp.buf.format)
-        vim.keymap.set("n", "grD", "<cmd>lua vim.lsp.buf.declaration()<CR>")
-        vim.keymap.set("n", "grd", "<cmd>lua vim.lsp.buf.definition()<CR>")
+        vim.keymap.set("n","gf", vim.lsp.buf.format)
       '';
 
       nvim-lsp-configs = lib.concatStringsSep "\n" (
@@ -298,8 +295,9 @@ in
       };
 
       home.file.".clang-format".text = clangd-config;
+      # home.file."Projects/.clang-format".text = clangd-config;
 
-      home.sessionVariables.EDITOR = lib.getExe pkgs.nvim;
+      home.sessionVariables.EDITOR = lib.getExe pkgs.neovim;
 
       # stylix.targets.neovim.enable = theme.nvim-theme == null;
     };

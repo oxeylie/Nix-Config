@@ -8,11 +8,15 @@ let
     ;
 in
 {
-  options.lib = mkOption {
+  options = { lib = mkOption {
     default = { };
     type = types.attrsOf types.attrs;
     description = "This option allows modules to define helper functions, constants, etc.";
   };
+	  flake.darwinConfigurations = lib.mkOption {
+    type = lib.types.lazyAttrsOf lib.types.raw;
+    default = { };
+  };};
 
   config = {
     lib.configurations = {

@@ -2,7 +2,7 @@
 let
   flake-resources = config.lib.resources;
   module-name = "git";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =
@@ -14,6 +14,7 @@ in
     }:
     let
       inherit (osConfig.sops) secrets;
+      # TODO: allow this to be configured per-user
       user = {
         email = "oxeylie@gmail.com";
         name = "oxeylie";
@@ -35,9 +36,9 @@ in
 
           commit.gpgsign = true;
           gpg.format = "ssh";
-          gpg.ssh.allowedSignersFile = pkgs.writeText "allowed-signers" ''
+          gpg.ssh.allowedSignersFile = "${pkgs.writeText "allowed-signers" ''
             ${user.email} ${builtins.readFile user.public-key}
-          '';
+          ''}";
 
           url = {
             "git@github.com:".insteadOf = "https://github.com/";

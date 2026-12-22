@@ -11,8 +11,8 @@ in
       ...
     }:
     let
-      inherit (lib) optionals mkIf;
-      cfg = config.nix-conf;
+      inherit (lib) optionals optionalAttrs;
+      cfg = config.sys.nix;
     in
     {
       key = "${module-class}-${module-name}";
@@ -20,9 +20,9 @@ in
       imports = [ self.modules.generic.nix-conf ];
 
       nix.optimise.automatic = optionals cfg.gc.enable true;
-      nix.optimise.interval = mkIf cfg.gc.enable { Weekday = 1; };
+      nix.optimise.interval = optionalAttrs cfg.gc.enable { Weekday = 1; };
 
       nix.gc.automatic = optionals cfg.gc.enable true;
-      nix.gc.interval = mkIf cfg.gc.enable { Weekday = 1; };
+      nix.gc.interval = optionalAttrs cfg.gc.enable { Weekday = 1; };
     };
 }

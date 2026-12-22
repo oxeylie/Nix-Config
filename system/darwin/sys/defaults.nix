@@ -19,7 +19,6 @@ in
         mkAfter
         mkIf
         ;
-      cfg = config;
     in
     {
       key = "${module-class}-${module-name}";
@@ -37,7 +36,7 @@ in
         };
       };
 
-      config = mkIf cfg.sys.defaults.enable {
+      config = mkIf config.sys.defaults.enable {
         # TODO: this should be moved to HM
         system.defaults = {
           # Appearance
@@ -45,9 +44,9 @@ in
             AppleICUForce24HourTime = true;
             # _HIHideMenuBar = config.home-manager.users.camille.programs.sketchybar.enable;
           }
-          // lib.optionalAttrs cfg.theme.enable {
-            AppleIconAppearanceTheme = if (cfg.theme.polarity == "dark") then "RegularDark" else null;
-            AppleInterfaceStyle = if (cfg.theme.polarity == "dark") then "Dark" else null;
+          // lib.optionalAttrs config.theme.enable {
+            AppleIconAppearanceTheme = if (config.theme.polarity == "dark") then "RegularDark" else null;
+            AppleInterfaceStyle = if (config.theme.polarity == "dark") then "Dark" else null;
           };
 
           # Gestures
@@ -103,6 +102,7 @@ in
                 small-spacer = {
                   spacer.small = true;
                 };
+                mkIfPathExists = filePath: mkIf (builtins.pathExists filePath) filePath;
               in
               # TODO: do this better
               [
@@ -115,7 +115,7 @@ in
                 "/System/Applications/Passwords.app"
                 "${pkgs.firefox}/Applications/Firefox.app"
                 "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app"
-                (mkIf builtins.pathExists "/Users/camille/Applications/YouTube.app")
+                (mkIfPathExists "/Users/camille/Applications/YouTube.app")
                 "${pkgs.prismlauncher}/Applications/PrismLauncher.app"
                 "/System/Applications/Messages.app"
                 "/System/Applications/Mail.app"
@@ -124,17 +124,17 @@ in
                 small-spacer
                 "/System/Applications/Photos.app"
                 "/System/Applications/Music.app"
-                (mkIf builtins.pathExists "/Applications/VLC.app")
-                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/Word.app")
-                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/PowerPoint.app")
-                (mkIf cfg.data-drive.enable "${cfg.data-drive.path}/Applications/Excel.app")
+                (mkIfPathExists "/Applications/VLC.app")
+                (mkIf config.sys.data-drive.enable "${config.sys.data-drive.path}/Applications/Word.app")
+                (mkIf config.sys.data-drive.enable "${config.sys.data-drive.path}/Applications/PowerPoint.app")
+                (mkIf config.sys.data-drive.enable "${config.sys.data-drive.path}/Applications/Excel.app")
                 "/System/Applications/Notes.app"
-                (mkIf builtins.pathExists "/Applications/PDFgear.app")
+                (mkIfPathExists "/Applications/PDFgear.app")
               ];
             persistent-others = [
               {
                 folder = {
-                  path = "${config.users.users.${cfg.main-user}.home}/";
+                  path = "${config.users.users.${config.sys.main-user}.home}/";
                   displayas = "folder";
                   showas = "grid";
                   arrangement = "name";
@@ -142,7 +142,7 @@ in
               }
               {
                 folder = {
-                  path = "${config.users.users.${cfg.main-user}.home}/Downloads";
+                  path = "${config.users.users.${config.sys.main-user}.home}/Downloads";
                   displayas = "stack";
                   showas = "fan";
                   arrangement = "date-added";
@@ -170,7 +170,7 @@ in
                 NSColorSimulateHardwareAccent = true;
                 NSColorSimulatedHardwareEnclosureNumber = config.theme.darwin.accent;
               }
-              // lib.optionalAttrs (!config.theme.darwin.accent >= 9) {
+              // lib.optionalAttrs (!(config.theme.darwin.accent >= 9)) {
                 AppleAccentColor = config.theme.darwin.accent;
               }
             );
@@ -186,7 +186,7 @@ in
               fi
             ''
             # Set wallpaper if wallpaper is defined
-            + optionalString config.theme.wallpaper ''
+            + optionalString (config.theme.wallpaper != null) ''
               osascript -e 'tell application "System Events" to set picture of every desktop to "${config.theme.wallpaper}"' 
             ''
           )

@@ -2,11 +2,23 @@
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
+    "homebrew-airwave": "github:sallliisa/homebrew-airwave",
+    "homebrew-anylinuxfs": "github:nohajc/homebrew-anylinuxfs",
+    "homebrew-betterdisplay": "github:waydabber/homebrew-betterdisplay",
+    "homebrew-bundle": "github:homebrew/homebrew-bundle",
+    "homebrew-cask": "github:homebrew/homebrew-cask",
+    "homebrew-core": "github:homebrew/homebrew-core",
+    "homebrew-deskflow": "github:deskflow/homebrew-tap",
+    "homebrew-fuse": "github:gromgit/homebrew-fuse",
+    "homebrew-keith": "github:keith/homebrew-formulae",
+    "homebrew-sill": "github:saffsanity/homebrew-sill",
+    "homebrew-sirakugir": "github:Sikarugir-App/homebrew-sikarugir",
     "import-tree": "github:vic/import-tree",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-homebrew": "github:zhaofengli-wip/nix-homebrew",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "sketchybar-config": "github:oxeylie/sketchybar-config/lua-port",
     "sops-nix": "github:Mic92/sops-nix"
   },
   "flake-parts": {
@@ -25,6 +37,149 @@
     "rev": "e07373d2912055ee814b53067971ab098ac153d6",
     "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
     "lastModified": 1797138132,
+    "public": true
+  },
+  "homebrew-airwave": {
+    "type": "github",
+    "owner": "sallliisa",
+    "repo": "homebrew-airwave",
+    "rev": "ce3ad3e811a9897b798a7b29259716b6b260c7d4",
+    "narHash": "sha256-zGNBx1bhMlj41x+B/+ABv7rpxQuji5qXmj0wn7httUQ=",
+    "lastModified": 1796618267,
+    "archive": {
+      "hash": "sha256-229nCRYHC1vdpiQw/BVSJtwSksGlPiNe9Zfv0xOGyo4=",
+      "outHash": "sha256-bXsvEnbQHvDmabHb4It0cmZhymBHxviahs9fRrNJ7Go="
+    },
+    "public": true
+  },
+  "homebrew-anylinuxfs": {
+    "type": "github",
+    "owner": "nohajc",
+    "repo": "homebrew-anylinuxfs",
+    "rev": "383767182b4bc689fc5b3f6c25b8edc1f85d0f73",
+    "narHash": "sha256-tHZQ7JtOh7AYH9WLiaGgEw7hpYvCjroBHe27jrg9kkU=",
+    "lastModified": 1794060817,
+    "archive": {
+      "hash": "sha256-etS/6mmVxGFQGDCuRds4eTavnD+h/zSzDznR9rPqYJA=",
+      "outHash": "sha256-kctXKzRN+eEEhc7ezqU8kIUyXOdpYGqohftCWSlK+a8="
+    },
+    "public": true
+  },
+  "homebrew-betterdisplay": {
+    "type": "github",
+    "owner": "waydabber",
+    "repo": "homebrew-betterdisplay",
+    "rev": "ea6fa3d097a21a8394c33c3c55ea78362d0b6074",
+    "narHash": "sha256-bUoJnvqE7o8/VBFsFy4zjXZZD8lHLZE/DBvsKbLfKFc=",
+    "lastModified": 1720532049,
+    "archive": {
+      "hash": "sha256-3DdycWY65hsZG2vsEEWTE+dOSRFL+4pO6PxIHMZMnnk=",
+      "outHash": "sha256-qSAj4JU3rpvPfD+0WnIeg4oSaqPkoCsPL8U5HNV6FVk="
+    },
+    "public": true
+  },
+  "homebrew-bundle": {
+    "type": "github",
+    "owner": "homebrew",
+    "repo": "homebrew-bundle",
+    "rev": "a3265c84b232e13048ecbf6fc18a2eedfadbeb08",
+    "narHash": "sha256-TIKR2UgtyUmHLNZp255/vLs+1I10hXe+sciMEbAGFwE=",
+    "lastModified": 1745335228,
+    "archive": {
+      "hash": "sha256-uZ9kBqCufxtkVgpz9XoZiRrVmvXKVrML2KLamYCNnY4=",
+      "outHash": "sha256-mtRJXi41poS5xHRG1ww0MIbq7vHhRSRu8X+DdTO3KwA="
+    },
+    "public": true
+  },
+  "homebrew-cask": {
+    "type": "github",
+    "owner": "homebrew",
+    "repo": "homebrew-cask",
+    "rev": "19a251c6c6620552bb588ca447104bebd4549424",
+    "narHash": "sha256-TyW2ABIcvyV2HNnBQX0Hk1IOmb02CVEQD4/7Xpmj058=",
+    "lastModified": 1797936331,
+    "archive": {
+      "hash": "sha256-5QFrIukzQPuUbu7VdhLGHwmShs9mRtszkLsjo2fHPE4=",
+      "outHash": "sha256-GNySw8JLwy157seuuT+tVqXmIDsddPjVZWLfT01dTQY="
+    },
+    "public": true
+  },
+  "homebrew-core": {
+    "type": "github",
+    "owner": "homebrew",
+    "repo": "homebrew-core",
+    "rev": "ed6580be98ee3ffcaad4f7459b239f3ec555cf93",
+    "narHash": "sha256-OKBsXxLpG4ER9pv2eamMN+tLtkyR/KBAWWFHcptQCmA=",
+    "lastModified": 1797930657,
+    "archive": {
+      "hash": "sha256-kT/TYSdI4XLk/nYJemFJIE2rIolaTGUYL5YHFPAk9qY=",
+      "outHash": "sha256-n4cJRZ1nv/Psfqcs105g+Ggmff22SlzZASLJOpOpIFA="
+    },
+    "public": true
+  },
+  "homebrew-deskflow": {
+    "type": "github",
+    "owner": "deskflow",
+    "repo": "homebrew-tap",
+    "rev": "64c249fea48ff171928c85004edffc71d239de66",
+    "narHash": "sha256-fNorfonoLQk87OPhVXdQn4GwiZuG3ZKyDi1pmvbIGio=",
+    "lastModified": 1797602671,
+    "archive": {
+      "hash": "sha256-+jDD8tR8C4sJgaSPt1J3C4LSEfzc0T6w3722tCVoMCE=",
+      "outHash": "sha256-QPjVy2K8Tk9maLQzTR+RTGn1wgJvdxVudfCoH1trZ3o="
+    },
+    "public": true
+  },
+  "homebrew-fuse": {
+    "type": "github",
+    "owner": "gromgit",
+    "repo": "homebrew-fuse",
+    "rev": "90be1cccd334a7f7f5bb4fb66a517fe48a1c8a00",
+    "narHash": "sha256-h9fUD56vTIE05TvSsYby1FscVzrvjeWSnjRzFSB5trU=",
+    "lastModified": 1797762999,
+    "archive": {
+      "hash": "sha256-TkXe0MKyNwaIBoWLz1PisQlOn24ajwTav2THjMYJSDU=",
+      "outHash": "sha256-istjT/47aP4iajLC1FOLuqrhOjFbLoBSApDiiZLZCl0="
+    },
+    "public": true
+  },
+  "homebrew-keith": {
+    "type": "github",
+    "owner": "keith",
+    "repo": "homebrew-formulae",
+    "rev": "0a2a4d9d4628c35d8e4e304484bdfa7cbb68237e",
+    "narHash": "sha256-mbpwHlLYGpIWbvDH5UDkp6zHg2O67RfcaVJXxaNNo0U=",
+    "lastModified": 1791310266,
+    "archive": {
+      "hash": "sha256-523qRkNERB5s37R2XiHIT1ztQ4iy0veaFKSG+ol5aLo=",
+      "outHash": "sha256-uphuijDVmnVkN5XUBAU6TQ+kaUHWtPqibSWc45lloN8="
+    },
+    "public": true
+  },
+  "homebrew-sill": {
+    "type": "github",
+    "owner": "saffsanity",
+    "repo": "homebrew-sill",
+    "rev": "be8afadfa3e17c2f43a385f82ad9b7f813784d03",
+    "narHash": "sha256-wgERczc2dRQ6+Kpflgsm9Laqfzff6bPpIKB0qy4FuOM=",
+    "lastModified": 1796795460,
+    "archive": {
+      "hash": "sha256-lUP1mr0SUBjiKu39L57HSwnjfBUQ5dSs7cIXRqj/PBc=",
+      "outHash": "sha256-bhkT12ZXb/BrcTXCeGEnQyZPxi0VCc+u2t2MJ9HilvQ="
+    },
+    "public": true
+  },
+  "homebrew-sirakugir": {
+    "type": "github",
+    "owner": "Sikarugir-App",
+    "repo": "homebrew-sikarugir",
+    "rev": "ee6781a5b2f592cf186352a88dbfb9cab24c138c",
+    "narHash": "sha256-zg4bqjNQP3j+/QIGXq36UfN7KUxV7KVolaEGx0VdSUg=",
+    "lastModified": 1789730539,
+    "archive": {
+      "hash": "sha256-KMAHyFLblM2EsO7G7bYNTx9J+5lkT4XVQdFoMTh+RQo=",
+      "outHash": "sha256-7SO01j+aMvfkeHqu7m29LDi9QJ+fFvFyL0RM3ZZewTQ="
+    },
     "public": true
   },
   "import-tree": {
@@ -70,6 +225,15 @@
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
     "lastModified": 1796087880,
+    "public": true
+  },
+  "sketchybar-config": {
+    "type": "github",
+    "owner": "oxeylie",
+    "repo": "sketchybar-config",
+    "rev": "bbc81ce1aa0c24a71865107047cb4fb7c9f43972",
+    "narHash": "sha256-ibOuhcVrm1w0w7yVfI4jfwRHLScsUfotAVPzF0Tthqo=",
+    "lastModified": 1795014038,
     "public": true
   },
   "sops-nix": {

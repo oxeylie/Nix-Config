@@ -14,6 +14,7 @@ in
     imports = with self.modules; [
       generic.pkgs
       generic.theme
+      generic.gruvbox-theme
       darwin.secrets
       darwin.sys-conf
       darwin.sys-pkgs
@@ -38,8 +39,9 @@ in
 
   flake.modules.darwin.full-config = { ... }: {
     imports = with self.modules; [
-      generic.data-drive
       darwin.minimal-config # We base ourselves from minimal module
+
+      generic.data-drive
       darwin.wm
       darwin.homebrew
       darwin.wacom-driver
@@ -53,7 +55,8 @@ in
       homeManager.direnv
       homeManager.shell-env
       homeManager.data-link
-      # homeManager.desktop
+			homeManager.sketchybar
+      homeManager.desktop
     ];
   };
 

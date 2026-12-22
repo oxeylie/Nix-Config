@@ -26,7 +26,7 @@ in
 
       sketchybar-theme =
         let
-          inherit (theme)
+          inherit (config.lib.theme)
             hexColorToHexValue
             RGBToHex
             darkenRGB
@@ -82,7 +82,7 @@ in
         };
       };
 
-      config = mkIf cfg.enable (
+      config = mkIf cfg.enable 
         {
           home.packages = with pkgs; [
             sketchybar-app-font
@@ -92,7 +92,7 @@ in
 
           programs.sketchybar = {
             enable = true;
-            package = pkgs.sketchybar-patch;
+            package = pkgs.sketchybar;
             service = rec {
               enable = true;
               errorLogFile = "/tmp/sketchybar.log";
@@ -131,7 +131,7 @@ in
                 controls = {
                   { icon = "􀆺", app = system_menu_host, id = "com.apple.menuextra.focusmode" },
                 }
-                git_key = "${osConfig.sops.secrets.github-token.path}"
+                git_key = "${osConfig.sops.secrets."camille/github-token".path}"
               ''
               + optionalString theme.enable ''
                 theme = ${safe-theme-name}
@@ -139,8 +139,8 @@ in
               ''
             )}";
           };
-        }
-        // optionalAttrs (config ? desktop.padding.bar-top) { desktop.padding.bar-top = 38; }
-      );
+       desktop = optionalAttrs (config.desktop ? padding.bar-top) { padding.bar-top = 38; };}
+         
+      ;
     };
 }

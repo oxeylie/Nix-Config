@@ -1,4 +1,4 @@
-{ self, ... }:
+{ ... }:
 let
   module-name = "sys-conf";
   module-class = "generic";
@@ -42,6 +42,8 @@ in
           shell = pkgs.zsh;
           description = capitalize cfg.main-user;
         };
+
+        system.stateVersion = 7;
       };
     };
 }

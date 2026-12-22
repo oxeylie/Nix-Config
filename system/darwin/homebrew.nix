@@ -31,17 +31,17 @@ in
           default = true;
           description = "Enable management of homebrew from nix";
         };
-        brews.enable = {
+        brews.enable = mkOption {
           type = types.bool;
           default = true;
           description = "Install brews on system";
         };
-        casks.enable = {
+        casks.enable = mkOption {
           type = types.bool;
           default = true;
           description = "Install casks on system";
         };
-        mas.enable = {
+        mas.enable = mkOption {
           type = types.bool;
           default = true;
           description = "Install Mac Apps Store apps on system";
@@ -74,7 +74,7 @@ in
           brews = [
             "dyld-shared-cache-extractor"
           ]
-          ++ optionals cfg.brews [
+          ++ optionals cfg.brews.enable [
             "anylinuxfs"
             "json-c"
             "libunistring"
@@ -86,19 +86,18 @@ in
           ];
 
           casks = [
-            "ghostty"
             "font-sf-pro"
             "betterdisplay"
           ]
-          ++ optionals cfg.brews [ "macfuse" ]
-          ++ optionals cfg.casks [
+          ++ optionals cfg.brews.enable [ "macfuse" ]
+          ++ optionals cfg.casks.enable [
             "lulu"
             "knockknock"
             "hex-fiend"
             "deskflow"
             "whisky"
             "the-unarchiver"
-            "balenaetcher"
+            "etcher"
             "suspicious-package"
             "protonvpn"
             "sf-symbols"

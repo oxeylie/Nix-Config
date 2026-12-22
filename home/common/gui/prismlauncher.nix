@@ -1,7 +1,7 @@
 { self, ... }:
 let
   module-name = "prismlauncher";
-	module-class = "homeManager";
+  module-class = "homeManager";
 in
 {
   flake.modules.${module-class}.${module-name} =
@@ -12,7 +12,7 @@ in
       ...
     }:
     let
-      inherit (lib) mkIf;
+      inherit (lib) mkIf optionals;
       cfg = config.hm;
 
       prismlauncher-theme =
@@ -61,7 +61,7 @@ in
       config = mkIf (cfg.gui.enable or true) {
         programs.prismlauncher = {
           enable = true;
-          extraPackages = [ prismlauncher-theme ];
+          extraPackages = optionals config.theme.enable [ prismlauncher-theme ];
         };
       };
     };

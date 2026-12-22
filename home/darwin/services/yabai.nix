@@ -59,16 +59,18 @@ in
       };
 
       config = mkIf cfg.enable {
+				home.packages = [ pkgs.yabai ];
+
         launchd.agents.yabai = {
           inherit (cfg) enable;
 
           config = {
             ProgramArguments = [
-              (lib.getExe cfg.package)
+              "${lib.getExe cfg.package}"
             ]
             ++ optionals hasConfig [
               "-c"
-              configFile
+              "${configFile}"
             ];
             KeepAlive = true;
             RunAtLoad = true;

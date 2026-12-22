@@ -12,7 +12,7 @@ in
     {
       key = "${module-class}-${module-name}";
 
-      options = {
+      options.sys = {
         data-drive = {
           enable = mkOption {
             type = types.bool;

@@ -14,7 +14,7 @@ in
 
       imports = [ self.modules.generic.sys-conf ];
 
-      options.nix-conf = {
+      options.sys.nix = {
         gc.enable = mkOption {
           type = types.bool;
           default = true;

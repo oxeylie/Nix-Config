@@ -20,7 +20,7 @@ in
         concatStringsSep
         optionalString
         ;
-      cfg = config.desktop;
+      cfg = config.desktop.yabai-skhd;
       theme = config.theme;
       theme-lib = config.lib.theme;
 
@@ -63,16 +63,15 @@ in
 
       imports = [
         self.modules.homeManager.yabai
-        self.modules.homeManager.skhd
         self.modules.homeManager.theme
       ];
 
-      config = mkIf cfg.yabai.enable {
+      config = mkIf cfg.enable {
         services.yabai = {
-          enable = cfg.yabai.enable;
+          enable = true;
           config =
             let
-              inherit (cfg) padding;
+              inherit (config.desktop) padding;
             in
             {
               layout = "bsp";
@@ -87,7 +86,7 @@ in
               window_animation_duration = 0.22;
 
               menubar_opacity = 0.0;
-              external_bar = "all:${padding.bar-top}:${padding.bar-bottom}";
+              external_bar = "all:${toString padding.bar-top}:${toString padding.bar-bottom}";
 
               top_padding = padding.top;
               bottom_padding = padding.bottom;
@@ -161,7 +160,7 @@ in
               ${optionalString config.programs.ghostty.enable "${ctrl} + ${mod} + alt - t : open ${config.programs.ghostty.package}/Applications/Ghostty.app"}
               ${ctrl} + ${mod} + alt - q : ${lib.getExe quit-all-apps}
               ${ctrl} + ${mod} + alt - s : ${lib.getExe startup-disk}
-              ${shift} + ${ctrl} + alt - q : ${lib.getExe screensaver}
+              ${shift} + ${ctrl} + alt - q : ${screensaver}
               ${ctrl} + alt - escape : ${lib.getExe shutdown}
               ${mod} + ${ctrl} - escape : ${lib.getExe restart}
               ${super} + ${mod} - space : sketchybar --trigger menu_toggle

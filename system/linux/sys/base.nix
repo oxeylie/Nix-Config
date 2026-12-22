@@ -54,7 +54,7 @@ in
       users = {
         defaultUserShell = pkgs.zsh;
         users.${config.sys.main-user} = {
-          # hashedPasswordFile = config.sops.secrets.camille-passwd.path;
+          hashedPasswordFile = config.sops.secrets."camille/password".path;
           extraGroups = [
             "networkmanager"
             "wheel"

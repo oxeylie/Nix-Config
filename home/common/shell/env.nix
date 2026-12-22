@@ -32,7 +32,7 @@ in
 
         hm.shell.extraInitContent = ''
           alias ll="${lib.getExe pkgs.eza} --long --header --git --icons=auto"
-          alias fzf-p="${lib.getExe pkgs.fzf} --preview='bat --color=always --style=numbers {}' --bind 'focus:transform-header:file --brief {}'
+          alias fzf-p="${lib.getExe pkgs.fzf} --preview='bat --color=always --style=numbers {}' --bind 'focus:transform-header:file --brief {}'"
         '';
 
         home.packages = with pkgs; [
