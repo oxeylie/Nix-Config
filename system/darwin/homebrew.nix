@@ -99,7 +99,6 @@
             "finetune"
             "sill"
             "ungoogled-chromium"
-            "vlc"
             "kid3"
             "gimp"
             "libreoffice"
