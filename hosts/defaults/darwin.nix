@@ -30,6 +30,7 @@ in
 
       darwin.homebrew
       darwin.wacom-driver
+      darwin.linux-builder
     ];
 
     home-manager.users."camille".imports = with self.modules.homeManager; [
