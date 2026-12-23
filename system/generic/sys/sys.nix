@@ -28,15 +28,10 @@
         programs.zsh.enable = true;
 
         users.users.${cfg.main-user} = {
-          uid = 501;
-          home =
-            if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${cfg.main-user}" else "/home/${cfg.main-user}";
           name = cfg.main-user;
           shell = pkgs.zsh;
           description = capitalize cfg.main-user;
         };
-
-        system.stateVersion = 7;
       };
     };
 }

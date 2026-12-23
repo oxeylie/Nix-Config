@@ -45,6 +45,8 @@
       users = {
         defaultUserShell = pkgs.zsh;
         users.${config.sys.main-user} = {
+          isNormalUser = true;
+          home = "/home/${config.sys.main-user}";
           hashedPasswordFile = config.sops.secrets."camille/password".path;
           extraGroups = [
             "networkmanager"
@@ -70,7 +72,6 @@
         };
       };
 
-      # State version, do not change.
-      system.stateVersion = "25.05";
+      system.stateVersion = "27.05";
     };
 }

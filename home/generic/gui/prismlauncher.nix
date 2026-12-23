@@ -1,13 +1,8 @@
 { self, ... }: {
   flake.modules.homeManager.prismlauncher =
-    {
-      pkgs,
-      lib,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
     let
-      inherit (lib) mkIf optionals;
+      inherit (lib) mkIf optionalAttrs;
       cfg = config.hm;
 
       prismlauncher-theme =
@@ -15,37 +10,35 @@
           colors = config.theme.colors;
           check = test_value: fallback: if test_value != null then test_value else fallback;
         in
-        pkgs.writeTextDir "share/PrismLauncher/themes/custom-theme/theme.json" (
-          builtins.toJSON {
-            colors = {
-              AlternateBase = colors.backgrounds.overlay;
-              Base = colors.backgrounds.base;
-              BrightText = colors.colors.green;
-              Button = "#000000";
-              ButtonText = colors.text.primary;
-              Highlight = colors.backgrounds.highlight_high;
-              HighlightedText = colors.colors.blue;
-              Link = colors.colors.purple;
-              Text = colors.text.primary;
-              ToolTipBase = colors.backgrounds.surface;
-              ToolTipText = colors.text.primary;
-              Window = colors.backgrounds.base;
-              WindowText = colors.text.primary;
-              fadeAmount = 0.5;
-              fadeColor = colors.text.muted;
-            };
-            logColors = {
-              Launcher = colors.colors.purple;
-              Error = check colors.colors.orange colors.colors.red;
-              Warning = colors.colors.yellow;
-              Debug = colors.colors.green;
-              FatalHighlight = colors.colors.red;
-              Fatal = check colors.colors.orange colors.colors.yellow;
-            };
-            name = "theme.name";
-            widgets = "macOS";
-          }
-        );
+        {
+          colors = {
+            AlternateBase = colors.backgrounds.overlay;
+            Base = colors.backgrounds.base;
+            BrightText = colors.colors.green;
+            Button = "#000000";
+            ButtonText = colors.text.primary;
+            Highlight = colors.backgrounds.highlight_high;
+            HighlightedText = colors.colors.blue;
+            Link = colors.colors.purple;
+            Text = colors.text.primary;
+            ToolTipBase = colors.backgrounds.surface;
+            ToolTipText = colors.text.primary;
+            Window = colors.backgrounds.base;
+            WindowText = colors.text.primary;
+            fadeAmount = 0.5;
+            fadeColor = colors.text.muted;
+          };
+          logColors = {
+            Launcher = colors.colors.purple;
+            Error = check colors.colors.orange colors.colors.red;
+            Warning = colors.colors.yellow;
+            Debug = colors.colors.green;
+            FatalHighlight = colors.colors.red;
+            Fatal = check colors.colors.orange colors.colors.yellow;
+          };
+          name = lib.strings.sanitizeDerivationName config.theme.name;
+          widgets = "macOS";
+        };
     in
     {
       imports = [ self.modules.homeManager.theme ];
@@ -53,8 +46,9 @@
       config = mkIf (cfg.gui.enable or true) {
         programs.prismlauncher = {
           enable = true;
-          # TODO: Fix broken theme
-          extraPackages = optionals config.theme.enable [ prismlauncher-theme ];
+          themes = optionalAttrs config.theme.enable {
+            ${lib.strings.sanitizeDerivationName config.theme.name}.theme = prismlauncher-theme;
+          };
         };
       };
     };

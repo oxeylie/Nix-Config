@@ -54,6 +54,8 @@
 
         # Users
         users.users.${config.sys.main-user} = {
+          home = "/Users/${config.sys.main-user}";
+          uid = 501;
           gid = 20;
         };
         system.primaryUser = config.sys.main-user;
@@ -94,6 +96,8 @@
           echo -e "Running postActivation scripts…" >&2
           mdutil -i off -V /nix # Ensure spotlight is turned off for nix-store
         '';
+
+        system.stateVersion = 7;
       };
     };
 }

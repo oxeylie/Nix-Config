@@ -36,9 +36,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
-    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
-    "lastModified": 1797138132,
+    "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+    "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+    "lastModified": 1797947730,
     "public": true
   },
   "homebrew-airwave": {
@@ -97,12 +97,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "19a251c6c6620552bb588ca447104bebd4549424",
-    "narHash": "sha256-TyW2ABIcvyV2HNnBQX0Hk1IOmb02CVEQD4/7Xpmj058=",
-    "lastModified": 1797936331,
+    "rev": "965718f8b2a540b5fb0f830aa2c49b99392cb2ea",
+    "narHash": "sha256-nYaITjMNSl4rD8ltZ/zbxF057YqcddCJv2SkqPG6URc=",
+    "lastModified": 1797986778,
     "archive": {
-      "hash": "sha256-5QFrIukzQPuUbu7VdhLGHwmShs9mRtszkLsjo2fHPE4=",
-      "outHash": "sha256-GNySw8JLwy157seuuT+tVqXmIDsddPjVZWLfT01dTQY="
+      "hash": "sha256-eAXCJmcNthar1PvFYETDspW2b/dnXCncHTwmNkXxJhA=",
+      "outHash": "sha256-qA88TAq6cpCbDPUDZ2jNXnrxj0gcUvhBa0SptFP5tTc="
     },
     "public": true
   },
@@ -110,12 +110,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "ed6580be98ee3ffcaad4f7459b239f3ec555cf93",
-    "narHash": "sha256-OKBsXxLpG4ER9pv2eamMN+tLtkyR/KBAWWFHcptQCmA=",
-    "lastModified": 1797930657,
+    "rev": "7a70dfcb7f5ee518c90619919445913921fe80e2",
+    "narHash": "sha256-yCeTM8PGk+6c4DiNb5b4SRUHhIa9Z4jnOD5cl9H7Uyk=",
+    "lastModified": 1797987095,
     "archive": {
-      "hash": "sha256-kT/TYSdI4XLk/nYJemFJIE2rIolaTGUYL5YHFPAk9qY=",
-      "outHash": "sha256-n4cJRZ1nv/Psfqcs105g+Ggmff22SlzZASLJOpOpIFA="
+      "hash": "sha256-h+/04lCAbnsLdYfSmE6z090SB27w0Of4q9O95kr/M20=",
+      "outHash": "sha256-iYceNaKP7nuJdFqwHmaksCyXGSrMSCEbmHxt7TZ3Zog="
     },
     "public": true
   },
@@ -123,12 +123,12 @@
     "type": "github",
     "owner": "deskflow",
     "repo": "homebrew-tap",
-    "rev": "64c249fea48ff171928c85004edffc71d239de66",
-    "narHash": "sha256-fNorfonoLQk87OPhVXdQn4GwiZuG3ZKyDi1pmvbIGio=",
-    "lastModified": 1797602671,
+    "rev": "9c345d44ae98d2be21bf56c4ad4fe13f32e0425c",
+    "narHash": "sha256-wR2GwAPMVAejzq2q1dTF/q6C2heRMfXRHgHXqYKiou0=",
+    "lastModified": 1797952206,
     "archive": {
-      "hash": "sha256-+jDD8tR8C4sJgaSPt1J3C4LSEfzc0T6w3722tCVoMCE=",
-      "outHash": "sha256-QPjVy2K8Tk9maLQzTR+RTGn1wgJvdxVudfCoH1trZ3o="
+      "hash": "sha256-6/6ugPWkC+oxLpnDr5RSkcO30QKuolQPZm1T/Cxq4SE=",
+      "outHash": "sha256-Z2FTOlOW2jVb73gTG4zqDhN1JkdOjkbndqzcynY+p6w="
     },
     "public": true
   },
@@ -197,9 +197,9 @@
     "type": "github",
     "owner": "nix-darwin",
     "repo": "nix-darwin",
-    "rev": "1396a335e0dc37fe89054a3ebb8dca21361af30d",
-    "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
-    "lastModified": 1797704897,
+    "rev": "b5cf18e386c429d26c9e53d47b03da68cf2121a0",
+    "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
+    "lastModified": 1797826184,
     "public": true
   },
   "nix-homebrew": {
@@ -215,18 +215,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nixos-apple-silicon",
-    "rev": "63771ad9cbd476931681191c1b93cd9a8a497dc0",
-    "narHash": "sha256-ySWPcZcaWwSUdafcwrCO8x1rxhLdbRDPoeABilmq4f0=",
-    "lastModified": 1796611827,
+    "rev": "8b7294c0160810bd70cc1e49f025a51ea133fe24",
+    "narHash": "sha256-bjlMT9OEv7hTEyyW58gW1uUUFSHbxh/V5RNDr50MfVw=",
+    "lastModified": 1797826446,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-    "lastModified": 1796087880,
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
     "public": true
   },
   "plasma-manager": {

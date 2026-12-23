@@ -102,6 +102,7 @@
                 "/System/Applications/System Settings.app"
                 "/System/Applications/App Store.app"
                 "/System/Applications/Utilities/Disk Utility.app"
+                "${pkgs.ghostty-bin}/Applications/Ghostty.app"
                 (lib.mkIf (xcode-path != null) xcode-path)
                 "/System/Applications/TextEdit.app"
                 small-spacer
