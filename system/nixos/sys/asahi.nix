@@ -10,14 +10,14 @@
       inherit (lib)
         mkOption
         types
-        additionals
+        optionals
         mkForce
         ;
       cfg = config.sys.asahi;
     in
     {
       imports = [
-        "${inputs.nixos-apple-silicon}/default.nix"
+        inputs.nixos-apple-silicon.nixosModules.default
         self.modules.nixos.sys-conf
       ];
 
@@ -44,7 +44,7 @@
         };
 
         # Utils
-        environment.systemPackages = additionals cfg.utils.enable (
+        environment.systemPackages = optionals cfg.utils.enable (
           with pkgs;
           [
             asahi-bless

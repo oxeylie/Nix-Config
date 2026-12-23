@@ -1,4 +1,4 @@
-{
+{ self, ... }: {
   flake.modules.homeManager.darwin-home =
     {
       pkgs,
@@ -10,6 +10,8 @@
       inherit (lib) optionalAttrs;
     in
     {
+      imports = [ self.modules.homeManager.generic-home ];
+
       targets.darwin.copyApps.enable = false;
       targets.darwin.linkApps.enable = true;
 

@@ -30,6 +30,7 @@ in
 
     wm.enable = true;
     wm.type = "plasma";
+    wm.plasma.additionals.enable = true;
 
     theme.enable = true;
 

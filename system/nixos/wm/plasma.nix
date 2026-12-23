@@ -41,7 +41,7 @@
         # Enable plasma wm
         services.desktopManager.plasma6.enable = true;
         # See https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/services/desktop-managers/plasma6.nix
-        environment.plasma6.excludePackages = optionals (!cfg.plasma.additionals) (
+        environment.plasma6.excludePackages = optionals (!cfg.plasma.additionals.enable) (
           with pkgs.kdePackages;
           [
             aurorae

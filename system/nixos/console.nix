@@ -11,7 +11,7 @@ in
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme-lib = config.lib.theme;
 
-      base16-theme = map (v: theme-lib.hexColorToValue v) (
+      base16-theme = map (v: theme-lib.hexColorToHexValue v) (
         with theme.colors;
         [
           "#000000"

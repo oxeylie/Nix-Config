@@ -10,7 +10,7 @@
       inherit (lib)
         mkOption
         types
-        additionals
+        optionals
         mkForce
         ;
       cfg = config.sys.rpi5;
@@ -42,7 +42,7 @@
         hardware.i2c.enable = true;
 
         # Utils
-        environment.systemPackages = additionals cfg.utils.enable (
+        environment.systemPackages = optionals cfg.utils.enable (
           with pkgs;
           [
             libgpiod

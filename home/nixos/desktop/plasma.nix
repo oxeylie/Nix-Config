@@ -368,12 +368,13 @@ in
                   floating = true;
                   widgets = [
                     {
+                      # TODO: Affiliate to desktop.dock option
                       iconTasks = {
                         launchers = [
                           "applications:systemsettings.desktop"
                           "applications:org.kde.dolphin.desktop"
                           "file://${config.home.profileDirectory}/share/applications/Alacritty.desktop"
-                          "file://${config.home.profileDirectory}/share/applications/code.desktop"
+                          "applications:org.kde.kate.desktop"
                           "file://${config.home.profileDirectory}/share/applications/firefox.desktop"
                         ];
                       };
