@@ -1,4 +1,7 @@
-{ self, ... }:
+{ self, config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
 {
   flake.modules.homeManager.yabai-skhd =
     {
@@ -17,6 +20,7 @@
         optionalString
         ;
       cfg = config.desktop.yabai-skhd;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
       theme-lib = config.lib.theme;
 
@@ -55,10 +59,7 @@
         default = false;
       };
 
-      imports = [
-        self.modules.homeManager.yabai
-        self.modules.homeManager.theme
-      ];
+      imports = [ self.modules.homeManager.yabai ];
 
       config = mkIf cfg.enable {
         services.yabai = {
@@ -88,7 +89,7 @@
               right_padding = padding.right;
               window_gap = padding.windows;
             }
-            // optionalAttrs theme.enable {
+            // optionalAttrs theme-enabled {
               insert_feedback_color = "0xff${theme-lib.hexColorToHexValue theme.colors.colors.blue}";
             };
 

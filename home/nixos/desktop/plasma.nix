@@ -1,4 +1,8 @@
-{ inputs, ... }: {
+{ inputs, config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
+{
   flake.modules.homeManager.plasma =
     {
       lib,
@@ -14,6 +18,7 @@
         optionals
         ;
       cfg = config.desktop;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
       theme-lib = config.lib.theme;
 
@@ -218,7 +223,7 @@
     in
     {
       # Guard import of options behind availability of plasma
-      imports = optionals ((osConfig ? plasma.enable) && osConfig.plasma.enable) [
+      imports = optionals (isDefAndRespects [ "plasma" ] osConfig (v: v.enable)) [
         inputs.plasma-manager.homeModules.plasma-manager
       ];
 
@@ -233,7 +238,7 @@
       config = mkIf cfg.plasma.enable {
         programs.plasma = {
           enable = true;
-          configFile.kdeglobals = mkIf theme.enable plasma-theme;
+          configFile.kdeglobals = mkIf theme-enabled plasma-theme;
           workspace = {
             lookAndFeel = "org.kde.breezedark.desktop";
             theme = "breeze-dark";

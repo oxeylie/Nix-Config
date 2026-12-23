@@ -11,9 +11,7 @@ let
 in
 {
   flake.modules.darwin."${hostname}-config" = {
-    imports = [
-      self.modules.darwin.full-config
-    ];
+    imports = [ self.modules.darwin.full-config ];
 
     networking.hostName = "${hostname}";
 

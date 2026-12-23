@@ -1,4 +1,3 @@
-{ ... }:
 let
   new-attrs = { pkgs, old, ... }: {
     src = pkgs.fetchFromGitHub {

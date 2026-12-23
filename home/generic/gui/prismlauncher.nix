@@ -1,14 +1,20 @@
-{ self, ... }: {
+{ config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
+{
   flake.modules.homeManager.prismlauncher =
     { lib, config, ... }:
     let
       inherit (lib) mkIf optionalAttrs;
       cfg = config.hm;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
+      theme = config.theme;
 
       prismlauncher-theme =
         let
-          colors = config.theme.colors;
-          check = test_value: fallback: if test_value != null then test_value else fallback;
+          colors = theme.colors;
+          check = v: fb: if v != null then v else fb;
         in
         {
           colors = {
@@ -41,13 +47,11 @@
         };
     in
     {
-      imports = [ self.modules.homeManager.theme ];
-
       config = mkIf (cfg.gui.enable or true) {
         programs.prismlauncher = {
           enable = true;
-          themes = optionalAttrs config.theme.enable {
-            ${lib.strings.sanitizeDerivationName config.theme.name}.theme = prismlauncher-theme;
+          themes = optionalAttrs theme-enabled {
+            ${lib.strings.sanitizeDerivationName theme.name}.theme = prismlauncher-theme;
           };
         };
       };

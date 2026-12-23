@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
 {
   flake.modules.homeManager.xcode =
     {
@@ -9,6 +12,7 @@
     }:
     let
       inherit (lib) optionalAttrs;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
       theme-lib = config.lib.theme;
 
@@ -236,7 +240,7 @@
         '';
     in
     {
-      home.file = optionalAttrs theme.enable {
+      home.file = optionalAttrs theme-enabled {
         "Library/Developer/Xcode/UserData/FontAndColorThemes".source =
           pkgs.writeTextDir "Custom Theme.xccolortheme" xcode-theme;
       };

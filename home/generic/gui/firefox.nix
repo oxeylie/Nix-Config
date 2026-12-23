@@ -25,9 +25,4 @@
         };
       };
     };
-
-  # stylix.targets.firefox = {
-  #   profileNames = [ "default" ];
-  #   colorTheme.enable = true;
-  # };
 }

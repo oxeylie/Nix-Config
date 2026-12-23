@@ -1,4 +1,8 @@
-{ self, ... }: {
+{ config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
+{
   flake.modules.homeManager.ghostty =
     {
       pkgs,
@@ -8,13 +12,14 @@
     }:
     let
       inherit (lib) optionalAttrs;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
 
-      ghostty-theme =
+      ghostty-theme-file =
         let
           colors = theme.colors;
         in
-        ''
+        pkgs.writeText "ghostty-theme-${theme.name}" ''
           palette = 0= ${colors.backgrounds.overlay}
           palette = 1= ${colors.colors.red}
           palette = 2= ${colors.colors.green}
@@ -40,8 +45,6 @@
         '';
     in
     {
-      imports = [ self.modules.homeManager.theme ];
-
       programs.ghostty = {
         enable = config.hm.gui.enable or true;
         package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
@@ -56,8 +59,8 @@
         // optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           keybind = "global:cmd+opt+ctrl+space=toggle_quick_terminal";
         }
-        // optionalAttrs theme.enable {
-          theme = "${pkgs.writeText "ghostty-theme-${theme.name}" ghostty-theme}";
+        // optionalAttrs theme-enabled {
+          theme = "${ghostty-theme-file}";
         };
       };
       # stylix.targets.ghostty.enable = false;

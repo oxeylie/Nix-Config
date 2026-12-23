@@ -1,4 +1,8 @@
-{ self, ... }: {
+{ self, config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
+{
   flake.modules.darwin.defaults =
     {
       pkgs,
@@ -11,9 +15,14 @@
         mkOption
         types
         optionalString
+        optionalAttrs
         mkAfter
         mkIf
         ;
+
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
+      theme = config.theme;
+      theme-lib = config.lib.theme;
     in
     {
       imports = [
@@ -37,9 +46,9 @@
             AppleICUForce24HourTime = true;
             # _HIHideMenuBar = config.home-manager.users.camille.programs.sketchybar.enable;
           }
-          // lib.optionalAttrs config.theme.enable {
-            AppleIconAppearanceTheme = if (config.theme.polarity == "dark") then "RegularDark" else null;
-            AppleInterfaceStyle = if (config.theme.polarity == "dark") then "Dark" else null;
+          // lib.optionalAttrs theme-enabled {
+            AppleIconAppearanceTheme = if (theme.polarity == "dark") then "RegularDark" else null;
+            AppleInterfaceStyle = if (theme.polarity == "dark") then "Dark" else null;
           };
 
           # Gestures
@@ -151,13 +160,9 @@
               "com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled" = true;
             };
 
-            NSGlobalDomain = mkIf config.theme.enable (
+            NSGlobalDomain = optionalAttrs theme-enabled (
               {
-                AppleIconAppearanceCustomTintColor = "${
-                  config.lib.theme.RGBStringSep " "
-                    # Format color to match float format
-                    (config.lib.theme.RGBtoFloatRGB (config.lib.theme.hexToRGB config.theme.colors.accent))
-                } 0.85";
+                AppleIconAppearanceCustomTintColor = "${theme-lib.RGBStringSep " " (theme-lib.RGBtoFloatRGB (theme-lib.hexToRGB config.theme.colors.accent))} 0.85";
                 AppleIconAppearanceTintColor = "Other";
               }
               // lib.optionalAttrs (config.theme.darwin.accent >= 9) {
@@ -172,14 +177,12 @@
         };
 
         system.activationScripts.defaults.text = mkAfter (
-          optionalString config.theme.enable (
-            # Reset hardware accent
+          optionalString theme-enabled (
             optionalString (config.theme.darwin.accent >= 9) ''
               if sudo -u ${config.system.primaryUser} defaults read -g AppleAccentColor &>/dev/null; then
                 sudo -u ${config.system.primaryUser} defaults delete -g AppleAccentColor
               fi
             ''
-            # Set wallpaper if wallpaper is defined
             + optionalString (config.theme.wallpaper != null) ''
               osascript -e 'tell application "System Events" to set picture of every desktop to "${config.theme.wallpaper}"' 
             ''

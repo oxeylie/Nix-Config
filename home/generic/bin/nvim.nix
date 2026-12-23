@@ -1,4 +1,8 @@
-{ self, ... }: {
+{ config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
+{
   flake.modules.homeManager.nvim =
     {
       pkgs,
@@ -7,6 +11,8 @@
       ...
     }:
     let
+      inherit (lib) optionals concatStringsSep;
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
 
       clangd-config = ''
@@ -23,18 +29,20 @@
 
       nvim-plugins = [
         {
-          package = pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
-            p.asm
-            p.javascript
-            p.nix
-            p.c
-            p.lua
-            p.bash
-            p.json
-            p.html
-            p.css
-            p.markdown
-          ]);
+          package = pkgs.vimPlugins.nvim-treesitter.withPlugins (
+            p: with p; [
+              asm
+              javascript
+              nix
+              c
+              lua
+              bash
+              json
+              html
+              css
+              markdown
+            ]
+          );
           name = "nvim-treesitter";
           extraLua = ''
             vim.treesitter.query.set('asm', 'highlights', [[
@@ -121,17 +129,13 @@
                 auto_show_delay_ms = 500;
               };
             };
-            sources = {
-              default = [
-                "lsp"
-                "path"
-                "snippets"
-                "buffer"
-              ];
-            };
-            fuzzy = {
-              implementation = "prefer_rust_with_warning";
-            };
+            sources.default = [
+              "lsp"
+              "path"
+              "snippets"
+              "buffer"
+            ];
+            fuzzy.implementation = "prefer_rust_with_warning";
           };
         }
         {
@@ -149,7 +153,7 @@
           autoLoad = false;
         }
       ]
-      ++ lib.optionals (theme.nvim-theme != null) [
+      ++ optionals theme-enabled [
         ({ extraLua = "vim.cmd.colorscheme('${theme.nvim-theme.name}')"; } // theme.nvim-theme)
       ];
 
@@ -212,7 +216,7 @@
         vim.keymap.set("n","gf", vim.lsp.buf.format)
       '';
 
-      nvim-lsp-configs = lib.concatStringsSep "\n" (
+      nvim-lsp-configs = concatStringsSep "\n" (
         map (lsp: ''
           vim.lsp.config('${lsp.name}', ${lsp.luaOptions})
           vim.lsp.enable('${lsp.name}')
@@ -239,7 +243,7 @@
         map (plugin: plugin.package or null) nvim-plugins
       );
 
-      nvim-plugin-configs = lib.concatStringsSep "\n" (
+      nvim-plugin-configs = concatStringsSep "\n" (
         map (
           plugin:
           let
@@ -247,7 +251,7 @@
               builtins.replaceStrings [ "-" " " "." "/" "@" ] [ "_" "_" "_" "_" "_" ]
                 "${plugin.name}_cfg";
           in
-          lib.concatStringsSep "\n" (
+          concatStringsSep "\n" (
             builtins.filter (text: text != null) [
               (
                 if (plugin.options or null) != null then
@@ -277,8 +281,6 @@
       ];
     in
     {
-      imports = [ self.modules.homeManager.theme ];
-
       programs.neovim = {
         enable = true;
         extraPackages = nvim-lsp-pkgs ++ nvim-plugin-extrapkgs;
@@ -291,7 +293,5 @@
       # home.file."Projects/.clang-format".text = clangd-config;
 
       home.sessionVariables.EDITOR = lib.getExe pkgs.neovim;
-
-      # stylix.targets.neovim.enable = theme.nvim-theme == null;
     };
 }

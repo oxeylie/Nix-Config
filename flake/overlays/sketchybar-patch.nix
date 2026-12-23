@@ -1,4 +1,3 @@
-{ ... }:
 let
   new-attrs = { old, ... }: {
     postPatch = (old.postPatch or "") + ''

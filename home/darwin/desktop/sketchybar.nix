@@ -1,4 +1,7 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
+let
+  inherit (config.lib.options) isDefAndRespects strToOpt;
+in
 {
   flake.modules.homeManager.sketchybar =
     {
@@ -17,6 +20,8 @@
         optionalAttrs
         ;
       cfg = config.desktop.status-bar;
+
+      theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
       safe-theme-name = builtins.toJSON theme.name;
 
@@ -29,7 +34,7 @@
             hexToRGB
             ;
           colors = theme.colors;
-          check = test_value: fallback: if test_value != null then test_value else fallback;
+          check = v: fb: if v != null then v else fb;
         in
         ''
           _ENV[${safe-theme-name}] = {
@@ -122,7 +127,7 @@
               }
               git_key = "${osConfig.sops.secrets."camille/github-token".path}"
             ''
-            + optionalString theme.enable ''
+            + optionalString theme-enabled ''
               theme = ${safe-theme-name}
               theme_file = "${pkgs.writeText "sketchybar-${lib.strings.sanitizeDerivationName theme.name}.lua" sketchybar-theme}"
             ''

@@ -1,4 +1,4 @@
-{ self, ... }: {
+{
   flake.modules.homeManager.nixos-home =
     {
       pkgs,
@@ -7,12 +7,10 @@
       ...
     }:
     let
-      inherit (lib) optionals;
+      inherit (lib) optionals optionalAttrs;
     in
     {
-      imports = [ self.modules.homeManager.fastfetch ];
-
-      hm.fastfetch.os-string = ''|\|ixOS  '';
+      hm.fastfetch = optionalAttrs (config ? hm.fastfetch) { os-string = ''|\|ixOS  ''; };
 
       home.packages = optionals config.home-config.gui [
         pkgs.deskflow
