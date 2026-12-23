@@ -18,8 +18,10 @@
     "nix-homebrew": "github:zhaofengli-wip/nix-homebrew",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "plasma-manager": "github:nix-community/plasma-manager",
     "sketchybar-config": "github:oxeylie/sketchybar-config/lua-port",
-    "sops-nix": "github:Mic92/sops-nix"
+    "sops-nix": "github:Mic92/sops-nix",
+    "tack": "github:manic-systems/tack"
   },
   "flake-parts": {
     "type": "github",
@@ -227,6 +229,15 @@
     "lastModified": 1796087880,
     "public": true
   },
+  "plasma-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "plasma-manager",
+    "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+    "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
+    "lastModified": 1797184887,
+    "public": true
+  },
   "sketchybar-config": {
     "type": "github",
     "owner": "oxeylie",
@@ -243,6 +254,15 @@
     "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
     "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
     "lastModified": 1796704025,
+    "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
+    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
+    "lastModified": 1797867960,
     "public": true
   }
 }

@@ -1,10 +1,6 @@
 { ... }:
-let
-  module-name = "xcode";
-  module-class = "homeManager";
-in
 {
-  flake.modules.${module-class}.${module-name} =
+  flake.modules.homeManager.xcode =
     {
       pkgs,
       lib,
@@ -240,8 +236,6 @@ in
         '';
     in
     {
-      key = "${module-class}-${module-name}";
-
       home.file = optionalAttrs theme.enable {
         "Library/Developer/Xcode/UserData/FontAndColorThemes".source =
           pkgs.writeTextDir "Custom Theme.xccolortheme" xcode-theme;

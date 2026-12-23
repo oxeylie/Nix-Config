@@ -1,10 +1,5 @@
-{ self, ... }:
-let
-  module-name = "console";
-  module-class = "nixos";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.nixos.console =
     { lib, config, ... }:
     let
       inherit (lib) optionals;
@@ -13,11 +8,7 @@ in
       colors = cfg.colors;
     in
     {
-      key = "${module-class}-${module-name}";
-
-      import = [
-        self.modules.generic.theme
-      ];
+      imports = [ self.modules.generic.theme ];
 
       config = {
         console = {

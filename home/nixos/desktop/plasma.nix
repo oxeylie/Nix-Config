@@ -1,10 +1,5 @@
-{ inputs, ... }:
-let
-  module-name = "plasma";
-  module-class = "homeManager";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ inputs, ... }: {
+  flake.modules.homeManager.plasma =
     {
       lib,
       osConfig,
@@ -73,7 +68,7 @@ in
           focus = {
             hover = colors.accent;
             active = theme-lib.RGBStringSep "," (
-              theme-lib.darkenRGB 0.2 (theme-lib.hexToRGB theme-lib.colors.accent)
+              theme-lib.darkenRGB 0.2 (theme-lib.hexToRGB theme.colors.accent)
             );
           };
           generic-colors = {
@@ -222,8 +217,6 @@ in
         };
     in
     {
-      key = "${module-class}-${module-name}";
-
       # Guard import of options behind availability of plasma
       imports = optionals ((osConfig ? plasma.enable) && osConfig.plasma.enable) [
         inputs.plasma-manager.homeModules.plasma-manager

@@ -20,15 +20,14 @@ in
     };
   };
 
-  config = {
-    lib.configurations = {
-      attrsForAllMatchingSystems =
-        name: filter: func:
-        listToAttrs (
-          map (system: nameValuePair "${name}-${system}" (func system)) (
-            builtins.filter filter config.systems
-          )
-        );
-    };
+  config.lib = {
+    # Make attrs for all systems respecting a given filter
+    configurations.attrsForAllMatchingSystems =
+      name: filter: func:
+      listToAttrs (
+        map (system: nameValuePair "${name}-${system}" (func system)) (
+          builtins.filter filter config.systems
+        )
+      );
   };
 }

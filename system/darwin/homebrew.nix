@@ -1,10 +1,5 @@
-{ self, inputs, ... }:
-let
-  module-name = "homebrew";
-  module-class = "darwin";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, inputs, ... }: {
+  flake.modules.darwin.homebrew =
     { lib, config, ... }:
     let
       inherit (lib)
@@ -18,8 +13,6 @@ in
       cfg = config.sys.homebrew;
     in
     {
-      key = "${module-class}-${module-name}";
-
       imports = [
         inputs.nix-homebrew.darwinModules.nix-homebrew
         self.modules.generic.sys-conf

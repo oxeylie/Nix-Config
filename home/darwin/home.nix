@@ -1,14 +1,7 @@
-{ self, ... }:
-let
-  module-name = "darwin-home";
-  module-class = "homeManager";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.homeManager.darwin-home =
     { pkgs, ... }:
     {
-      key = "${module-class}-${module-name}";
-
       imports = [ self.modules.homeManager.fastfetch ];
 
       hm.fastfetch.logo = pkgs.writeText "fastfetch-logo.txt" ''

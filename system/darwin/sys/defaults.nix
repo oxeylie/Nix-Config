@@ -1,10 +1,5 @@
-{ self, ... }:
-let
-  module-name = "defaults";
-  module-class = "darwin";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.darwin.defaults =
     {
       pkgs,
       lib,
@@ -21,8 +16,6 @@ in
         ;
     in
     {
-      key = "${module-class}-${module-name}";
-
       imports = [
         self.modules.darwin.sys-conf
         self.modules.generic.theme

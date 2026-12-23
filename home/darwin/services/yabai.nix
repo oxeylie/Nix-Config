@@ -1,10 +1,5 @@
-{ ... }:
-let
-  module-name = "yabai";
-  module-class = "homeManager";
-in
 {
-  flake.modules.${module-class}.${module-name} =
+  flake.modules.homeManager.yabai =
     {
       pkgs,
       lib,
@@ -33,8 +28,6 @@ in
       );
     in
     {
-      key = "${module-class}-${module-name}";
-
       options.services.yabai = {
         enable = mkOption {
           type = types.bool;

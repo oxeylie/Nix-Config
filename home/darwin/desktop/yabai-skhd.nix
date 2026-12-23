@@ -1,10 +1,6 @@
 { self, ... }:
-let
-  module-name = "yabai-skhd";
-  module-class = "homeManager";
-in
 {
-  flake.modules.${module-class}.${module-name} =
+  flake.modules.homeManager.yabai-skhd =
     {
       pkgs,
       lib,
@@ -54,8 +50,6 @@ in
       '';
     in
     {
-      key = "${module-class}-${module-name}";
-
       options.desktop.yabai-skhd.enable = mkOption {
         type = types.bool;
         default = false;

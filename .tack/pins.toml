@@ -66,6 +66,9 @@ url = "github:hercules-ci/flake-parts"
 [inputs.import-tree]
 url = "github:vic/import-tree"
 
+[inputs.tack]
+url = "github:manic-systems/tack"
+
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
 
@@ -120,3 +123,6 @@ url = "github:sallliisa/homebrew-airwave"
 
 [inputs.sketchybar-config]
 url = "github:oxeylie/sketchybar-config/lua-port"
+
+[inputs.plasma-manager]
+url = "github:nix-community/plasma-manager"

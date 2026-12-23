@@ -7,7 +7,7 @@
 let
   inherit (inputs.nix-darwin.lib) darwinSystem;
   flake-resources = config.lib.resources;
-  hostname = "MacBookAirCam-m3";
+  hostname = "MacBookAirCam-M3";
 in
 {
   flake.modules.darwin."${hostname}-config" = {
@@ -46,6 +46,7 @@ in
 
   flake.darwinConfigurations.${hostname} = darwinSystem {
     system = "aarch64-darwin";
+
     modules = [ self.modules.darwin."${hostname}-config" ];
   };
 }

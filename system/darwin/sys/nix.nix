@@ -1,10 +1,5 @@
-{ self, ... }:
-let
-  module-name = "nix-conf";
-  module-class = "darwin";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.darwin.nix-conf =
     {
       lib,
       config,
@@ -15,8 +10,6 @@ in
       cfg = config.sys.nix;
     in
     {
-      key = "${module-class}-${module-name}";
-
       imports = [ self.modules.generic.nix-conf ];
 
       nix.optimise.automatic = optionals cfg.gc.enable true;

@@ -1,10 +1,5 @@
-{ self, ... }:
-let
-  module-name = "nixos-home";
-  module-class = "homeManager";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.homeManager.nixos-home =
     {
       pkgs,
       lib,
@@ -15,8 +10,6 @@ in
       inherit (lib) optionals;
     in
     {
-      key = "${module-class}-${module-name}";
-
       imports = [ self.modules.homeManager.fastfetch ];
 
       hm.fastfetch.os-string = ''|\|ixOS  '';

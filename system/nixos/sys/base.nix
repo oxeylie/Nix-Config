@@ -1,17 +1,8 @@
-{ self, ... }:
-let
-  module-name = "sys-conf";
-  module-class = "nixos";
-in
-{
-  flake.modules.${module-class}.${module-name} =
+{ self, ... }: {
+  flake.modules.nixos.sys-conf =
     { pkgs, config, ... }:
     {
-      key = "${module-class}-${module-name}";
-
-      import = [
-        self.modules.generic.sys-conf
-      ];
+      imports = [ self.modules.generic.sys-conf ];
 
       # Boot
       boot.loader.systemd-boot.enable = true;
