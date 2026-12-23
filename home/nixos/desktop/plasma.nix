@@ -15,10 +15,13 @@ in
         mkOption
         types
         mkIf
+        optionalAttrs
         optionals
         ;
-      cfg = config.desktop;
+      plasma-enabled = isDefAndRespects (strToOpt "wm.plasma.enable") osConfig (v: v);
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
+
+      cfg = config.desktop;
       theme = config.theme;
       theme-lib = config.lib.theme;
 
@@ -223,7 +226,7 @@ in
     in
     {
       # Guard import of options behind availability of plasma
-      imports = optionals (isDefAndRespects [ "plasma" ] osConfig (v: v.enable)) [
+      imports = optionals plasma-enabled [
         inputs.plasma-manager.homeModules.plasma-manager
       ];
 
@@ -235,167 +238,163 @@ in
         };
       };
 
-      config = mkIf cfg.plasma.enable {
-        programs.plasma = {
-          enable = true;
-          configFile.kdeglobals = mkIf theme-enabled plasma-theme;
-          workspace = {
-            lookAndFeel = "org.kde.breezedark.desktop";
-            theme = "breeze-dark";
-            cursor = {
-              theme = "breeze_cursors";
-              size = 20;
-            };
-            soundTheme = "ocean";
-            wallpaper = "${config.wm.wallpaper}";
-          };
-
-          kscreenlocker.appearance.wallpaper = "${config.wm.wallpaper}";
-
-          fonts = {
-            general = {
-              family = "JetBrains Mono";
-              pointSize = 12;
-            };
-          };
-
-          configFile.kwinrc.Plugins.slidebackEnabled = true;
-          configFile.kwinrc.Plugins.translucencyEnabled = true;
-          configFile.kwinrc."Effect-translucency" = {
-            Inactive = 93;
-            MoveResize = 97;
-          };
-
-          panels =
-            let
-              lenSpacer = len: {
-                name = "org.kde.plasma.panelspacer";
-                config.General = {
-                  expanding = false;
-                  length = len;
-                };
+      config = optionalAttrs plasma-enabled (
+        mkIf cfg.plasma.enable {
+          programs.plasma = {
+            enable = true;
+            configFile.kdeglobals = optionalAttrs theme-enabled plasma-theme;
+            workspace = {
+              lookAndFeel = "org.kde.breezedark.desktop";
+              theme = "breeze-dark";
+              cursor = {
+                theme = "breeze_cursors";
+                size = 20;
               };
-              spacer = "org.kde.plasma.panelspacer";
-            in
-            [
-              {
-                location = "top";
-                floating = true;
-                hiding = "windowsbelow";
-                height = 30;
-                opacity = "translucent";
-                widgets = [
-                  ## App launcher
-                  (lenSpacer 5)
-                  {
-                    kickoff = {
-                      sortAlphabetically = true;
-                      icon = "nix-snowflake-white";
-                    };
-                  }
-                  ## Workspaces
-                  (lenSpacer 5)
-                  {
-                    name = "org.kde.plasma.pager";
-                    config.General.showWindowIcons = true;
-                  }
-                  "org.kde.plasma.marginsseparator"
-                  (lenSpacer 8)
-                  ## Appname
-                  {
-                    applicationTitleBar = {
-                      behavior = {
-                        activeTaskSource = "activeTask";
+              soundTheme = "ocean";
+              wallpaper = "${config.desktop.wallpaper}";
+            };
+
+            kscreenlocker.appearance.wallpaper = "${config.desktop.wallpaper}";
+
+            fonts = {
+              general = {
+                family = "JetBrains Mono";
+                pointSize = 12;
+              };
+            };
+
+            configFile.kwinrc.Plugins.slidebackEnabled = true;
+            configFile.kwinrc.Plugins.translucencyEnabled = true;
+            configFile.kwinrc."Effect-translucency" = {
+              Inactive = 93;
+              MoveResize = 97;
+            };
+
+            panels =
+              let
+                lenSpacer = len: {
+                  name = "org.kde.plasma.panelspacer";
+                  config.General = {
+                    expanding = false;
+                    length = len;
+                  };
+                };
+                spacer = "org.kde.plasma.panelspacer";
+              in
+              [
+                {
+                  location = "top";
+                  floating = true;
+                  hiding = "windowsbelow";
+                  height = 30;
+                  opacity = "translucent";
+                  widgets = [
+                    ## App launcher
+                    (lenSpacer 5)
+                    {
+                      kickoff = {
+                        sortAlphabetically = true;
+                        icon = "nix-snowflake-white";
                       };
-                      layout = {
-                        elements = [
-                          "windowIcon"
-                          "windowTitle"
-                        ];
-                        horizontalAlignment = "left";
-                        showDisabledElements = "deactivated";
-                        verticalAlignment = "center";
-                      };
-                      windowTitle = {
-                        font = {
-                          bold = false;
-                          fit = "fixedSize";
-                          size = 12;
+                    }
+                    ## Workspaces
+                    (lenSpacer 5)
+                    {
+                      name = "org.kde.plasma.pager";
+                      config.General.showWindowIcons = true;
+                    }
+                    "org.kde.plasma.marginsseparator"
+                    (lenSpacer 8)
+                    ## Appname
+                    {
+                      applicationTitleBar = {
+                        behavior = {
+                          activeTaskSource = "activeTask";
                         };
-                        hideEmptyTitle = true;
-                        source = "appName";
+                        layout = {
+                          elements = [
+                            "windowIcon"
+                            "windowTitle"
+                          ];
+                          horizontalAlignment = "left";
+                          showDisabledElements = "deactivated";
+                          verticalAlignment = "center";
+                        };
+                        windowTitle = {
+                          font = {
+                            bold = false;
+                            fit = "fixedSize";
+                            size = 12;
+                          };
+                          hideEmptyTitle = true;
+                          source = "appName";
+                        };
                       };
-                    };
-                  }
-                  {
-                    name = "org.kde.plasma.appmenu";
-                    config.Appearance.compactView = true;
-                  }
-                  spacer
-                  ## Controls
-                  "org.kde.plasma.marginsseparator"
-                  {
-                    systemTray.items = {
-                      shown = [
-                        "org.kde.plasma.volume"
-                        "org.kde.plasma.networkmanagement"
-                        "org.kde.plasma.bluetooth"
-                        "org.kde.plasma.battery"
-                        "org.kde.plasma.brightness"
-                        "org.kde.clipboard"
-                      ];
-                      hidden = [
-                        "org.kde.mercuro.contact.applet"
-                      ];
-                    };
-                  }
-                  "org.kde.plasma.marginsseparator"
-                  {
-                    name = "org.kde.plasma.digitalclock";
-                  }
-                  (lenSpacer 5)
-                ];
-              }
-              {
-                location = "bottom";
-                hiding = "dodgewindows";
-                lengthMode = "fit";
-                opacity = "translucent";
-                floating = true;
-                widgets = [
-                  {
-                    iconTasks = {
-                      launchers = [
-                        "applications:systemsettings.desktop"
-                        "applications:org.kde.dolphin.desktop"
-                        "file://${config.home.profileDirectory}/share/applications/Alacritty.desktop"
-                        "file://${config.home.profileDirectory}/share/applications/code.desktop"
-                        "file://${config.home.profileDirectory}/share/applications/firefox.desktop"
-                      ];
-                    };
-                  }
-                  (lenSpacer 5)
-                  "org.kde.plasma.trash"
-                ];
-              }
+                    }
+                    {
+                      name = "org.kde.plasma.appmenu";
+                      config.Appearance.compactView = true;
+                    }
+                    spacer
+                    ## Controls
+                    "org.kde.plasma.marginsseparator"
+                    {
+                      systemTray.items = {
+                        shown = [
+                          "org.kde.plasma.volume"
+                          "org.kde.plasma.networkmanagement"
+                          "org.kde.plasma.bluetooth"
+                          "org.kde.plasma.battery"
+                          "org.kde.plasma.brightness"
+                          "org.kde.clipboard"
+                        ];
+                        hidden = [
+                          "org.kde.mercuro.contact.applet"
+                        ];
+                      };
+                    }
+                    "org.kde.plasma.marginsseparator"
+                    {
+                      name = "org.kde.plasma.digitalclock";
+                    }
+                    (lenSpacer 5)
+                  ];
+                }
+                {
+                  location = "bottom";
+                  hiding = "dodgewindows";
+                  lengthMode = "fit";
+                  opacity = "translucent";
+                  floating = true;
+                  widgets = [
+                    {
+                      iconTasks = {
+                        launchers = [
+                          "applications:systemsettings.desktop"
+                          "applications:org.kde.dolphin.desktop"
+                          "file://${config.home.profileDirectory}/share/applications/Alacritty.desktop"
+                          "file://${config.home.profileDirectory}/share/applications/code.desktop"
+                          "file://${config.home.profileDirectory}/share/applications/firefox.desktop"
+                        ];
+                      };
+                    }
+                    (lenSpacer 5)
+                    "org.kde.plasma.trash"
+                  ];
+                }
+              ];
+
+            desktop.widgets = [ ];
+
+            kwin.virtualDesktops.names = [
+              "Desktop 1"
+              "Desktop 2"
+              "Desktop 3"
             ];
+          };
 
-          desktop.widgets = [ ];
-
-          kwin.virtualDesktops.names = [
-            "Desktop 1"
-            "Desktop 2"
-            "Desktop 3"
-          ];
-        };
-
-        home.file.".face.icon".source = config.desktop.user-picture;
-
-        # stylix.targets = {
-        #   gtk.enable = false;
-        #   kde.enable = false;
-        #   qt.enable = false;
-        # };
-      };
+          home.file.".face.icon".source = config.desktop.user-picture;
+        }
+      );
     };
 }

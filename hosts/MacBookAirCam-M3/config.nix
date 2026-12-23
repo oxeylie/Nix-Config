@@ -34,6 +34,7 @@ in
 
     home-manager.users."camille" = {
       hm.gui.enable = true;
+      hm.defaults.enable = true;
 
       desktop.enable = true;
       desktop.user-picture = "${flake-resources.resources}/oxeylie.jpg";

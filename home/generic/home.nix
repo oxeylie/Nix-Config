@@ -34,6 +34,7 @@
           ]
           ++ optionals cfg.gui.enable [
             audacity
+            (if (pkgs.stdenv.hostPlatform.isDarwin) then vlc-bin else vlc)
           ];
 
         home.stateVersion = "27.05";

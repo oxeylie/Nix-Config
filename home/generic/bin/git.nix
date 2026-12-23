@@ -13,12 +13,12 @@ in
     let
       inherit (osConfig.sops) secrets;
       # TODO: allow this to be configured per-user
-      user = {
+      user = rec {
         email = "oxeylie@gmail.com";
         name = "oxeylie";
         login = config.home.username;
         private-key = secrets."camille/ssh-id".path;
-        public-key = "${flake-resources.secrets}/${user.login}-ssh-id.pub";
+        public-key = "${flake-resources.secrets}/${login}-ssh-id.pub";
       };
     in
     {

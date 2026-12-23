@@ -19,6 +19,7 @@ in
 
     home-manager.users."camille".imports = with self.modules.homeManager; [
       darwin-home
+      defaults
     ];
   };
 
