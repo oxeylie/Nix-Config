@@ -223,6 +223,22 @@
         "type": "github"
       }
     },
+    "homebrew-airwave": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796618267,
+        "narHash": "sha256-zGNBx1bhMlj41x+B/+ABv7rpxQuji5qXmj0wn7httUQ=",
+        "owner": "sallliisa",
+        "repo": "homebrew-airwave",
+        "rev": "ce3ad3e811a9897b798a7b29259716b6b260c7d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sallliisa",
+        "repo": "homebrew-airwave",
+        "type": "github"
+      }
+    },
     "homebrew-anylinuxfs": {
       "flake": false,
       "locked": {
@@ -657,6 +673,7 @@
       "inputs": {
         "crane": "crane",
         "home-manager": "home-manager",
+        "homebrew-airwave": "homebrew-airwave",
         "homebrew-anylinuxfs": "homebrew-anylinuxfs",
         "homebrew-betterdisplay": "homebrew-betterdisplay",
         "homebrew-bundle": "homebrew-bundle",

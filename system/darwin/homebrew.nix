@@ -55,6 +55,9 @@
           "sill"
           #"picoscope"
           "ungoogled-chromium"
+          "virtualdj"
+          "loopback"
+          "airwave"
 
           # Media
           "vlc"

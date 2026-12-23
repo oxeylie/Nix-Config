@@ -117,6 +117,10 @@
       url = "github:nohajc/homebrew-anylinuxfs";
       flake = false;
     };
+    homebrew-airwave = {
+      url = "github:sallliisa/homebrew-airwave";
+      flake = false;
+    };
 
     ################### Custom sources ###################
 
@@ -284,6 +288,7 @@
                     "deskflow/homebrew-tap" = inputs.homebrew-deskflow;
                     "saffsanity/homebrew-sill" = inputs.homebrew-sill;
                     "nohajc/homebrew-anylinuxfs" = inputs.homebrew-anylinuxfs;
+                    "sallliisa/homebrew-airwave" = inputs.homebrew-airwave;
                   };
                 };
               }
