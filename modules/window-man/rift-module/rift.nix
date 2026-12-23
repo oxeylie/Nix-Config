@@ -17,7 +17,7 @@ in
     };
     config = lib.mkOption {
       type = str;
-      example = '''';
+      example = "";
       description = ''
         Raw Toml config
       '';
