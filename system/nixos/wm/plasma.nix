@@ -84,8 +84,7 @@
         ];
 
         # TODO: Improve to allow per-user definition
-
-        # services.accounts-daemon.enable = true;
+        services.accounts-daemon.enable = true;
         # systemd.tmpfiles.rules = [
         #   "d /var/lib/AccountsService/icons 0755 root root -"
         #   "d /var/lib/AccountsService/users 0755 root root -"

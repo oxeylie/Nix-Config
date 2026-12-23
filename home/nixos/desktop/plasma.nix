@@ -5,6 +5,7 @@ in
 {
   flake.modules.homeManager.plasma =
     {
+      pkgs,
       lib,
       osConfig,
       config,
@@ -15,6 +16,7 @@ in
         mkOption
         types
         mkIf
+        mkMerge
         optionalAttrs
         optionals
         ;
@@ -238,8 +240,8 @@ in
         };
       };
 
-      config = optionalAttrs plasma-enabled (
-        mkIf cfg.plasma.enable {
+      config = optionalAttrs plasma-enabled (mkMerge [
+        (mkIf cfg.plasma.enable {
           programs.plasma = {
             enable = true;
             configFile.kdeglobals = optionalAttrs theme-enabled plasma-theme;
@@ -393,9 +395,14 @@ in
               "Desktop 3"
             ];
           };
-
+        })
+        (mkIf (config.desktop.user-picture != null) {
           home.file.".face.icon".source = config.desktop.user-picture;
-        }
-      );
+
+          home.activation.sddmFaceAcl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            ${pkgs.acl}/bin/setfacl -m u:sddm:x "$HOME"
+          '';
+        })
+      ]);
     };
 }
