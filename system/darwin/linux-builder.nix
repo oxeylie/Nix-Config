@@ -12,7 +12,7 @@
           virtualisation.memorySize = mkForce 8192;
         };
         ephemeral = true;
-        maxJobs = 6;
+        maxJobs = 8;
         workingDirectory = "/var/lib/linux-builder";
       };
 

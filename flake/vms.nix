@@ -30,7 +30,6 @@ let
     system:
     {
       "aarch64-darwin".virtualisation.vmVariant.virtualisation.qemu.options = [
-        "-accel hvf"
         "-device virtio-gpu-pci,xres=1920,yres=1080"
         "-display cocoa"
         "-device qemu-xhci"
