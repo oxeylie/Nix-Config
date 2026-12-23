@@ -69,8 +69,8 @@ url = "github:vic/import-tree"
 [inputs.tack]
 url = "github:manic-systems/tack"
 
-[inputs.home-manager]
-url = "github:nix-community/home-manager"
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
 
 [inputs.nixos-apple-silicon]
 url = "github:nix-community/nixos-apple-silicon"
@@ -78,11 +78,19 @@ url = "github:nix-community/nixos-apple-silicon"
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
 
-[inputs.nix-darwin]
-url = "github:nix-darwin/nix-darwin"
-
 [inputs.nix-homebrew]
 url = "github:zhaofengli-wip/nix-homebrew"
+
+# Homemanager modules
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.plasma-manager]
+url = "github:nix-community/plasma-manager"
+
+[inputs.sketchybar-config]
+url = "github:oxeylie/sketchybar-config/lua-port"
+type = "fetch"
 
 # Homebrew taps
 [groups.homebrew-taps]
@@ -120,9 +128,3 @@ url = "github:nohajc/homebrew-anylinuxfs"
 
 [inputs.homebrew-taps.homebrew-airwave]
 url = "github:sallliisa/homebrew-airwave"
-
-[inputs.sketchybar-config]
-url = "github:oxeylie/sketchybar-config/lua-port"
-
-[inputs.plasma-manager]
-url = "github:nix-community/plasma-manager"
