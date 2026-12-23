@@ -12,6 +12,8 @@ let
     optionalAttrs
     ;
 
+  mergeAttrsList = foldl' recursiveUpdate { };
+
   mkGenericVMModule = system: { lib, config, ... }: {
     imports = [ self.modules.generic.sys-conf ];
 
@@ -46,31 +48,27 @@ let
     }
     .${system};
 
-  mkVMsForConfigurations =
-    systemConfigurations:
+  mkVMPkg =
+    systemConfig: hostSystem:
+    (systemConfig.extendModules {
+      modules = [
+        (mkGenericVMModule hostSystem)
+        (mkSpecializedVMModule hostSystem)
+      ];
+    }).config.system.build.vm;
+
+  mkVMSystems =
+    configName: systemConfig:
     let
-      mergeAttrsList = foldl' recursiveUpdate { };
-
-      mkVMPkg =
-        systemConfig: hostSystem:
-        (systemConfig.extendModules {
-          modules = [
-            (mkGenericVMModule hostSystem)
-            (mkSpecializedVMModule hostSystem)
-          ];
-        }).config.system.build.vm;
-
-      mkVMSystems =
-        configName: systemConfig:
-        let
-          inherit (systemConfig.pkgs.stdenv.hostPlatform) isAarch64;
-        in
-        optionalAttrs isAarch64 {
-          aarch64-linux."${configName}-vm" = mkVMPkg systemConfig "aarch64-linux";
-          aarch64-darwin."${configName}-vm" = mkVMPkg systemConfig "aarch64-darwin";
-        };
+      inherit (systemConfig.pkgs.stdenv.hostPlatform) isAarch64;
     in
-    mergeAttrsList (mapAttrsToList mkVMSystems systemConfigurations);
+    optionalAttrs isAarch64 {
+      aarch64-linux."${configName}-vm" = mkVMPkg systemConfig "aarch64-linux";
+      aarch64-darwin."${configName}-vm" = mkVMPkg systemConfig "aarch64-darwin";
+    };
+
+  mkVMsForConfigurations =
+    systemConfigurations: mergeAttrsList (mapAttrsToList mkVMSystems systemConfigurations);
 in
 {
   flake.packages = mkVMsForConfigurations self.nixosConfigurations;

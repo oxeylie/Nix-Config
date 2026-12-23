@@ -1,4 +1,4 @@
-{
+{ self, ... }: {
   flake.modules.homeManager.zsh =
     {
       pkgs,
@@ -33,6 +33,8 @@
       };
     in
     {
+      imports = [ self.modules.homeManager.shell-env ];
+
       programs.zsh = {
         enable = true;
         initContent = mkMerge [
