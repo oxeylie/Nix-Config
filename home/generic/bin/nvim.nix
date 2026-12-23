@@ -281,6 +281,8 @@ in
       ];
     in
     {
+      home.packages = with pkgs; [ nixfmt ];
+
       programs.neovim = {
         enable = true;
         extraPackages = nvim-lsp-pkgs ++ nvim-plugin-extrapkgs;

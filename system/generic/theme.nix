@@ -175,36 +175,6 @@
             RGBtoFloatRGB = map (v: v / 255.0);
             RGBStringSep = sep: rgb: lib.concatStringsSep sep (map (v: toString v) rgb);
           };
-
-        # stylix =
-        #   let
-        #     base16_scheme = {
-        #       system = "base16";
-        #       name = cfg.name;
-        #
-        #       base00 = cfg.colors.backgrounds.base;
-        #       base01 = cfg.colors.backgrounds.surface;
-        #       base02 = cfg.colors.backgrounds.overlay;
-        #       base03 = cfg.colors.text.muted;
-        #       base04 = cfg.colors.text.subtle;
-        #       base05 = cfg.colors.text.primary;
-        #       base06 = cfg.colors.text.primary;
-        #       base07 = cfg.colors.backgrounds.highlight_high;
-        #       base08 = cfg.colors.colors.red;
-        #       base09 = cfg.colors.colors.yellow;
-        #       base0A = cfg.colors.colors.cyan;
-        #       base0B = cfg.colors.colors.blue;
-        #       base0C = cfg.colors.colors.green;
-        #       base0D = cfg.colors.colors.purple;
-        #       base0E = cfg.colors.colors.yellow;
-        #       base0F = cfg.colors.backgrounds.highlight_low;
-        #     };
-        #   in
-        #   {
-        #     enable = mkDefault config.common.theme.enable;
-        #     base16Scheme = mkDefault base16_scheme;
-        #     image = mkDefault config.common.theme.wallpaper;
-        #   };
       };
     };
 }

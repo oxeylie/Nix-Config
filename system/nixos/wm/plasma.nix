@@ -7,7 +7,12 @@
       ...
     }:
     let
-      inherit (lib) mkOption types mkIf;
+      inherit (lib)
+        mkOption
+        types
+        mkIf
+        optionals
+        ;
       cfg = config.wm;
     in
     {
@@ -16,7 +21,6 @@
           type = types.bool;
           default = false;
         };
-        # TODO: implment underlying config for this option
         additionals.enable = mkOption {
           type = types.bool;
           default = true;
@@ -36,6 +40,36 @@
 
         # Enable plasma wm
         services.desktopManager.plasma6.enable = true;
+        # See https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/services/desktop-managers/plasma6.nix
+        environment.plasma6.excludePackages = optionals (!cfg.plasma.additionals) (
+          with pkgs.kdePackages;
+          [
+            aurorae
+            plasma-browser-integration
+            plasma-workspace-wallpapers
+            konsole
+            (lib.getBin qttools)
+            ark
+            elisa
+            gwenview
+            okular
+            kate
+            ktexteditor
+            khelpcenter
+            dolphin
+            baloo-widgets
+            dolphin-plugins
+            spectacle
+            ffmpegthumbs
+            krdp
+            kconfig
+            qtbase
+            plasma-keyboard
+            qtvirtualkeyboard
+            union
+          ]
+        );
+
         services.displayManager.sddm = {
           enable = true;
           theme = "breeze";
@@ -62,10 +96,6 @@
         #     SystemAccount=false
         #   ''}"
         # ];
-
-        # stylix.targets = {
-        #   qt.enable = false;
-        # };
       };
     };
 }

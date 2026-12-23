@@ -63,6 +63,5 @@ in
           theme = "${ghostty-theme-file}";
         };
       };
-      # stylix.targets.ghostty.enable = false;
     };
 }

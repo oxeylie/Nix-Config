@@ -40,8 +40,9 @@ in
         nameValuePair (if (domain-match ? ${domain}) then domain-match.${domain} else domain) attrs
       );
 
-      # From https://github.com/nix-darwin/nix-darwin/blob/master/modules/system/defaults/dock.nix
       /*nixfmt:disable*/
+
+      # From https://github.com/nix-darwin/nix-darwin/blob/master/modules/system/defaults/dock.nix
       toAppDockTiles = map (item: 
         if (item ? app) then {
             tile-data.file-data._CFURLString = item.app;
@@ -81,17 +82,32 @@ in
             if (item ? folder) then { inherit (parseFolder item.folder) arrangement displayas showas; } else { });
           tile-type = if (item ? folder) then "directory-tile" else "file-tile";
         });
+
       /*nixfmt:enable*/
 
       mkAppDockTile = path: { app = path; };
       mkSpacerDockTile = type: { spacer.${type} = true; };
     in
     {
-      options.hm.defaults = {
-        enable = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Enable per-user configuration of system defaults";
+      options = {
+        hm.defaults = {
+          enable = mkOption {
+            type = types.bool;
+            default = true;
+            description = "Enable per-user configuration of system defaults";
+          };
+        };
+        desktop.dock = {
+          enable = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Enable app dock for desktop environnment";
+          };
+          apps = mkOption {
+            type = types.listOf (types.either types.path types.package);
+            default = [ ];
+            description = "List of apps in the dock";
+          };
         };
       };
 
@@ -138,10 +154,12 @@ in
             showhidden = true;
             autohide = true;
             show-recents = false;
+            wvous-br-corner = 4; # Desktop
             wvous-bl-corner = 2; # Mission Control
             wvous-tr-corner = 14; # Quick Note
             wvous-tl-corner = 5; # Screen Saver
-            wvous-br-corner = 4; # Desktop
+          }
+          // optionalAttrs config.desktop.dock.enable {
             persistent-apps =
               let
                 mkIfPathExists = path: optionalAttrs (builtins.pathExists path) { app = path; };
@@ -157,7 +175,7 @@ in
                 (mkAppDockTile "/System/Applications/Passwords.app")
                 (mkAppDockTile "${pkgs.firefox}/Applications/Firefox.app")
                 (mkAppDockTile "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app")
-                (mkIfPathExists "/Users/camille/Applications/YouTube.app")
+                (mkIfPathExists "/Users/Camille/Applications/YouTube.app")
                 (mkAppDockTile "${pkgs.prismlauncher}/Applications/PrismLauncher.app")
                 (mkAppDockTile "/System/Applications/Messages.app")
                 (mkAppDockTile "/System/Applications/Mail.app")
