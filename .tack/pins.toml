@@ -78,3 +78,6 @@ url = "gh:nohajc/homebrew-anylinuxfs"
 
 [inputs.homebrew-taps.homebrew-airwave]
 url = "gh:sallliisa/homebrew-airwave"
+
+[inputs.flake-modules]
+url = "gh:oxeylie/flake-modules"

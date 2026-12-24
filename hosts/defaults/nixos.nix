@@ -15,6 +15,7 @@ in
       generic.minimal-config # Inherit from base configs
 
       nixos.console
+      nixos.vm
     ];
 
     home-manager.users."camille".imports = with self.modules.homeManager; [

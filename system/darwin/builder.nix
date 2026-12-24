@@ -1,12 +1,17 @@
 {
   flake.modules.darwin.linux-builder =
-    { lib, ... }:
+    { pkgs, lib, ... }:
     let
       inherit (lib) mkForce;
     in
     {
       nix.linux-builder = {
         enable = true;
+        package = pkgs.darwin.linux-builder-vz;
+        systems = [
+          "aarch64-linux"
+          "x86_64-linux"
+        ];
         config = {
           virtualisation.cores = mkForce 8;
           virtualisation.memorySize = mkForce 8192;
