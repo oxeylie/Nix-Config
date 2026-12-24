@@ -15,11 +15,13 @@ in
       generic.minimal-config # Inherit from base configs
 
       darwin.defaults
+			darwin.applications
     ];
 
     home-manager.users."camille".imports = with self.modules.homeManager; [
       darwin-home
       defaults
+			applications
     ];
   };
 

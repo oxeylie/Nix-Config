@@ -7,7 +7,6 @@ in
     {
       pkgs,
       lib,
-      osConfig,
       config,
       ...
     }:
@@ -28,11 +27,12 @@ in
 
       # See https://github.com/nix-darwin/nix-darwin/blob/master/modules/system/defaults-write.nix
       domain-match = {
-        WindowManager = "com.apple.WindowManager";
+        windowmanager = "com.apple.WindowManager";
         trackpad = "com.apple.AppleMultitouchTrackpad";
         finder = "com.apple.finder";
         dock = "com.apple.dock";
-        controlcenter = "${config.home.username}/Library/Preferences/ByHost/com.apple.controlcenter";
+        loginwindow = "com.apple.loginwindow";
+        controlcenter = "${config.home.homeDirectory}/Library/Preferences/ByHost/com.apple.controlcenter";
       };
 
       mapDomain = mapAttrs' (
@@ -141,7 +141,12 @@ in
             TrackpadThreeFingerVertSwipeGesture = 2;
           };
 
-          WindowManager = {
+          loginwindow = {
+            ClockFontIdentifier = "stencil";
+            ClockFontWeight = 860;
+          };
+
+          windowmanager = {
             EnableStandardClickToShowDesktop = false;
           };
 
@@ -194,7 +199,7 @@ in
             persistent-others = toOtherDockTile [
               {
                 folder = {
-                  path = "${osConfig.users.users.${config.home.username}.home}/";
+                  path = "${config.home.homeDirectory}/";
                   displayas = "folder";
                   showas = "grid";
                   arrangement = "name";
@@ -202,7 +207,7 @@ in
               }
               {
                 folder = {
-                  path = "${osConfig.users.users.${config.home.username}.home}/Downloads";
+                  path = "${config.home.homeDirectory}/Downloads";
                   displayas = "stack";
                   showas = "fan";
                   arrangement = "date-added";

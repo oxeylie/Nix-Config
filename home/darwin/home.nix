@@ -27,9 +27,6 @@
           ]
         );
 
-      targets.darwin.copyApps.enable = false;
-      targets.darwin.linkApps.enable = true;
-
       hm.fastfetch = optionalAttrs (config ? hm.fastfetch) {
         logo = pkgs.writeText "fastfetch-logo.txt" ''
                    $1 ▗▄▄▄       $2▗▄▄▄▄    ▄▄▄▖

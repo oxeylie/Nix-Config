@@ -4,7 +4,12 @@ let
 in
 {
   flake.modules.homeManager.prismlauncher =
-    { lib, config, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
     let
       inherit (lib) mkIf optionalAttrs;
       cfg = config.hm.pkgs;
@@ -43,7 +48,7 @@ in
             Fatal = check colors.colors.orange colors.colors.yellow;
           };
           name = lib.strings.sanitizeDerivationName config.theme.name;
-          widgets = "macOS";
+          widgets = if pkgs.stdenv.hostPlatform.isDarwin then "macOS" else "System";
         };
     in
     {

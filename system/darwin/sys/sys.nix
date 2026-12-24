@@ -1,20 +1,9 @@
 { self, ... }: {
   flake.modules.darwin.sys-conf =
-    {
-      pkgs,
-      lib,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
     let
+      inherit (lib) mkOption types mkIf;
       cfg = config.sys;
-      inherit (lib)
-        mkOption
-        types
-        mkIf
-        optionalString
-        mkForce
-        ;
     in
     {
       imports = [ self.modules.generic.sys-conf ];
@@ -59,38 +48,6 @@
           gid = 20;
         };
         system.primaryUser = config.sys.main-user;
-
-        # Activation scripts
-        system.activationScripts.applications.text =
-          let
-            env = pkgs.buildEnv {
-              name = "system-applications";
-              paths = config.environment.systemPackages;
-              pathsToLink = [ "/Applications" ];
-            };
-          in
-          mkForce (
-            ''
-              # Set up applications.
-              echo "setting up /Applications..." >&2
-              rm -rf /Applications/Nix\ Apps
-              mkdir -p /Applications/Nix\ Apps
-              find ${env}/Applications -maxdepth 1 -type l -exec readlink '{}' + |
-              while read -r src; do
-                app_name=$(basename "$src")
-                ${lib.getExe pkgs.mkalias} "$src" "/Applications/Nix Apps/$app_name"
-              done
-            ''
-            + optionalString ((cfg ? data-drive.enable) && cfg.data-drive.enable) ''
-              rm -rf /Applications/External\ Apps
-              mkdir -p /Applications/External\ Apps
-              find ${cfg.data-drive.path}/Applications -maxdepth 1 -type d -name '*.app' |
-              while read -r src; do
-                app_name=$(basename "$src")
-                ${lib.getExe pkgs.mkalias} "$src" "/Applications/External Apps/$app_name"
-              done
-            ''
-          );
 
         system.activationScripts.postActivation.text = lib.mkAfter ''
           echo -e "Running postActivation scripts…" >&2

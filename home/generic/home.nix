@@ -50,7 +50,7 @@
               deskflow
             ]
             ++ optionals cfg.gui.additionals.enable [
-              discord
+              vesktop
               audacity
               (if (pkgs.stdenv.hostPlatform.isDarwin) then vlc-bin else vlc)
             ]
