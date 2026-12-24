@@ -13,6 +13,7 @@ let
         mkOption
         types
         optionalAttrs
+        mkIf
         ;
       cfg = config.wm;
     in
@@ -39,13 +40,14 @@ let
         };
       };
 
-      config =
+      config = mkIf cfg.enable (
         optionalAttrs (_class == "nixos") {
           wm.plasma.enable = cfg.type == "plasma";
         }
         // optionalAttrs (_class == "darwin") {
           wm.yabai.enable = cfg.type == "yabai";
-        };
+        }
+      );
     };
 in
 {

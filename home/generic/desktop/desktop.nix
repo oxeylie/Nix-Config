@@ -13,6 +13,7 @@
         types
         optionalAttrs
         genAttrs
+        mkIf
         ;
       cfg = config.desktop;
     in
@@ -69,12 +70,13 @@
         };
       };
 
-      config =
+      config = mkIf cfg.enable (
         optionalAttrs (osClass == "nixos") {
           desktop.plasma.enable = cfg.type == "plasma";
         }
         // optionalAttrs (osClass == "darwin") {
           desktop.yabai-skhd.enable = cfg.type == "yabai-skhd";
-        };
+        }
+      );
     };
 }
