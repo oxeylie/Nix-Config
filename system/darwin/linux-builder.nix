@@ -10,6 +10,7 @@
         config = {
           virtualisation.cores = mkForce 8;
           virtualisation.memorySize = mkForce 8192;
+          virtualisation.diskSize = mkForce (64 * 1024);
         };
         ephemeral = true;
         maxJobs = 8;
