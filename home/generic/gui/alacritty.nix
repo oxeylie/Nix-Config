@@ -12,7 +12,7 @@ in
     }:
     let
       inherit (lib) optionalAttrs mkIf;
-      cfg = config.hm;
+      cfg = config.hm.pkgs;
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
 

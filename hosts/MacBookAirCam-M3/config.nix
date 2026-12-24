@@ -21,7 +21,12 @@ in
       defaults.enable = true;
       pkgs.additionals.enable = true;
       pkgs.gui.enable = true;
-      homebrew.enable = true;
+      homebrew = {
+        enable = true;
+        casks.enable = true;
+        brews.enable = true;
+        mas.enable = true;
+      };
       data-drive.enable = true;
       data-drive.path = "/Volumes/Data";
       nix.gc.enable = true;
@@ -33,8 +38,12 @@ in
     theme.enable = true;
 
     home-manager.users."camille" = {
-      hm.gui.enable = true;
-      hm.defaults.enable = true;
+      hm = {
+        pkgs.additionals.enable = true;
+        pkgs.gui.enable = true;
+        pkgs.gui.additionals.enable = true;
+        defaults.enable = true;
+      };
 
       desktop.enable = true;
       desktop.user-picture = "${flake-resources.resources}/oxeylie.jpg";

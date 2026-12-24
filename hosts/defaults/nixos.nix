@@ -29,19 +29,34 @@ in
     ];
   };
 
+  # Set default fs to pass checks for generic configs;
+  flake.modules.nixos.default-fs = { lib, ... }: {
+    fileSystems."/" = lib.mkDefault {
+      device = "/dev/disk/by-label/nixos";
+      fsType = "ext4";
+    };
+    boot.loader.grub.enable = lib.mkDefault false;
+  };
+
   flake.nixosConfigurations =
     attrsForAllMatchingSystems "minimal" (v: lib.hasInfix "linux" v) (
       system:
       nixosSystem {
         inherit system;
-        modules = [ self.modules.nixos.minimal-config ];
+        modules = with self.modules.nixos; [
+          minimal-config
+          default-fs
+        ];
       }
     )
     // attrsForAllMatchingSystems "full" (v: lib.hasInfix "linux" v) (
       system:
       nixosSystem {
         inherit system;
-        modules = [ self.modules.nixos.full-config ];
+        modules = with self.modules.nixos; [
+          full-config
+          default-fs
+        ];
       }
     );
 }

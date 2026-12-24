@@ -7,10 +7,25 @@
       ...
     }:
     let
-      inherit (lib) optionalAttrs;
+      inherit (lib) optionalAttrs optionals;
+      cfg = config.hm.pkgs;
     in
     {
       imports = [ self.modules.homeManager.generic-home ];
+
+      home.packages =
+        with pkgs;
+        optionals cfg.gui.enable (
+          [
+            iina
+            hexfiend
+            the-unarchiver
+            suspicious-package
+          ]
+          ++ optionals cfg.gui.additionals.enable [
+            utm
+          ]
+        );
 
       targets.darwin.copyApps.enable = false;
       targets.darwin.linkApps.enable = true;

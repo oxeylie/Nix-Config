@@ -21,8 +21,8 @@
           palera1n
         ]
         ++ optionals cfg.gui.enable [
-          utm
-          iina
+          betterdisplay
+          lulu
         ];
     };
 }

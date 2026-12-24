@@ -80,41 +80,26 @@
 
           casks = [
             "font-sf-pro"
-            "betterdisplay"
           ]
           ++ optionals cfg.brews.enable [ "macfuse" ]
           ++ optionals cfg.casks.enable [
-            "lulu"
-            "knockknock"
-            "hex-fiend"
-            "deskflow"
-            "whisky"
-            "the-unarchiver"
+            "kid3"
+            "libreoffice"
             "etcher"
-            "suspicious-package"
-            "protonvpn"
             "sf-symbols"
             "macusb"
             "radix"
             "finetune"
             "sill"
-            "ungoogled-chromium"
-            "kid3"
             "gimp"
-            "libreoffice"
             "claude"
-            "discord"
             "steamcmd"
             "steam"
-            "gog-galaxy"
             #"picoscope"
           ];
 
           masApps = optionalAttrs cfg.mas.enable {
             actions = 1586435171;
-            Ferromagnetic = 1546537151;
-            Pdf-Gear = 6469021132;
-            prettyJsonSafari = 1445328303;
             Xcode = 497799835;
             wBlock = 6746388723;
           };

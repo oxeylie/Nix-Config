@@ -14,6 +14,7 @@ in
       inherit (lib) optionalAttrs;
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
+      cfg = config.hm.pkgs;
 
       ghostty-theme-file =
         let
@@ -46,7 +47,7 @@ in
     in
     {
       programs.ghostty = {
-        enable = config.hm.gui.enable or true;
+        enable = cfg.gui.enable or true;
         package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
         settings = {
           background-blur = 15;

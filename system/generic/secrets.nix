@@ -25,13 +25,11 @@ let
       mkPasswordForUser = user: { neededForUsers = true; };
 
       envKeyPath = builtins.getEnv "SOPS_KEY_FILE";
-      infoMsg = (v: "Info: SOPS keyFile set to: ${v}");
-      emptyMsg = (v: "Info: Empty $SOPS_KEY_FILE env-var, keyFile defaults to: ${v}");
       keyFile =
         if envKeyPath != "" then
-          traceValFn infoMsg envKeyPath
+          traceValFn (v: "Info: SOPS keyFile set to: ${v}") envKeyPath
         else
-          traceValFn emptyMsg "${config.users.users.${config.sys.main-user}.home}/.sops-key";
+          "${config.users.users.${config.sys.main-user}.home}/.sops-key";
     in
     {
       imports =

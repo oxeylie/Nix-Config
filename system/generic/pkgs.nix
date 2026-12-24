@@ -8,6 +8,7 @@
     }:
     let
       inherit (lib) mkOption types;
+      inherit (pkgs.stdenv.hostPlatform) isDarwin;
       cfg = config.sys.pkgs;
     in
     {
@@ -41,7 +42,9 @@
             dislocker
           ]
           ++ lib.optionals cfg.gui.enable [
+            firefox
             alacritty
+            (if isDarwin then ghostty-bin else ghostty)
           ];
 
         fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];

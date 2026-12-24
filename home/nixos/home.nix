@@ -8,15 +8,20 @@
     }:
     let
       inherit (lib) optionals optionalAttrs;
+      cfg = config.hm.pkgs;
     in
     {
       imports = [ self.modules.homeManager.generic-home ];
 
       hm.fastfetch = optionalAttrs (config ? hm.fastfetch) { os-string = ''|\|ixOS  ''; };
 
-      home.packages = optionals config.hm.gui.enable [
-        pkgs.deskflow
-        pkgs.gimp
-      ];
+      home.packages =
+        with pkgs;
+        optionals (cfg.gui.enable && cfg.gui.additionals.enable) [
+          kid3
+          libreoffice
+          ungoogled-chromium
+          gimp
+        ];
     };
 }

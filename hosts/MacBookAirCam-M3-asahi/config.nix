@@ -35,7 +35,11 @@ in
     theme.enable = true;
 
     home-manager.users."camille" = {
-      hm.gui.enable = true;
+      hm = {
+        pkgs.additionals.enable = true;
+        pkgs.gui.enable = true;
+        pkgs.gui.additionals.enable = true;
+      };
 
       desktop.enable = true;
       desktop.user-picture = "${flake-resources.resources}/oxeylie.jpg";

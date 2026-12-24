@@ -7,7 +7,7 @@ in
     { lib, config, ... }:
     let
       inherit (lib) mkIf optionalAttrs;
-      cfg = config.hm;
+      cfg = config.hm.pkgs;
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
 
@@ -47,7 +47,7 @@ in
         };
     in
     {
-      config = mkIf (cfg.gui.enable or true) {
+      config = mkIf ((cfg.gui.enable or false) && (cfg.additionals.enable)) {
         programs.prismlauncher = {
           enable = true;
           themes = optionalAttrs theme-enabled {
