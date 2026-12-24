@@ -140,15 +140,15 @@ in
               ${super} - return : ${yabai} -m window --toggle float
               ${super} + ${shift} - return : ${yabai} -m window --toggle sticky
               # Move to Spaces
-              ${ctrl} + ${shift} - right : sh -c '${yabai} -m window --space next; ${yabai} -m space --focu
-              ${ctrl} + ${shift} - left : sh -c '${yabai} -m window --space prev; ${yabai} -m space --focu
-              ${ctrl} + ${shift} + ${mod} - right : sh -c '${yabai} -m window --display east; ${yabai} -m display --focu
-              ${ctrl} + ${shift} + ${mod} - left : sh -c '${yabai} -m window --display west; ${yabai} -m display --focus
+              ${ctrl} + ${shift} - right : sh -c '${yabai} -m window --space next; ${yabai} -m space --focus next'
+              ${ctrl} + ${shift} - left : sh -c '${yabai} -m window --space prev; ${yabai} -m space --focus prev'
+              ${ctrl} + ${shift} + ${mod} - right : sh -c '${yabai} -m window --display east; ${yabai} -m display --focus east'
+              ${ctrl} + ${shift} + ${mod} - left : sh -c '${yabai} -m window --display west; ${yabai} -m display --focus west'
 
               # Layout Management
-              ${super} + ${mod} - k : ${yabai} -m space --rot
-              ${super} + ${mod} - j : ${yabai} -m space --ro
-              ${mod} + ${ctrl} + alt - m : ${yabai} -m space --lay
+              ${super} + ${mod} - k : ${yabai} -m space --rotate 270
+              ${super} + ${mod} - j : ${yabai} -m space --rotate 90
+              ${mod} + ${ctrl} + alt - m : ${yabai} -m space --layout bsp
               ${mod} + ${ctrl} + alt - f : ${yabai} -m space --layout float
 
               # Utilities
