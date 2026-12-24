@@ -3,7 +3,7 @@ ghs = "git+ssh://git@github.com/{path}"
 gh = "github:{path}"
 
 [all_follow]
-nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+nixpkgs = [ "nixpkgs", "nixpkgs-stable", "nixpkgs-unstable" ]
 
 [inputs]
 
@@ -18,6 +18,10 @@ url = "gh:vic/import-tree"
 
 [inputs.tack]
 url = "gh:manic-systems/tack"
+
+[inputs.flake-modules]
+url = "gh:oxeylie/flake-modules"
+follows = { import-tree = "import-tree", flake-parts = "flake-parts" }
 
 [inputs.nix-darwin]
 url = "gh:nix-darwin/nix-darwin"
@@ -78,6 +82,3 @@ url = "gh:nohajc/homebrew-anylinuxfs"
 
 [inputs.homebrew-taps.homebrew-airwave]
 url = "gh:sallliisa/homebrew-airwave"
-
-[inputs.flake-modules]
-url = "gh:oxeylie/flake-modules"
