@@ -44,7 +44,7 @@ in
   };
 
   flake.nixosConfigurations.${hostname} = nixosSystem {
-    system = "aarch64-darwin";
+    system = "aarch64-linux";
 
     modules = [ self.modules.nixos."${hostname}-config" ];
   };
