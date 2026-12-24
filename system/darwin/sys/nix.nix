@@ -6,16 +6,16 @@
       ...
     }:
     let
-      inherit (lib) optionals optionalAttrs;
+      inherit (lib) optionalAttrs;
       cfg = config.sys.nix;
     in
     {
       imports = [ self.modules.generic.nix-conf ];
 
-      nix.optimise.automatic = optionals cfg.gc.enable true;
+      nix.optimise.automatic = cfg.gc.enable;
       nix.optimise.interval = optionalAttrs cfg.gc.enable { Weekday = 1; };
 
-      nix.gc.automatic = optionals cfg.gc.enable true;
+      nix.gc.automatic = cfg.gc.enable;
       nix.gc.interval = optionalAttrs cfg.gc.enable { Weekday = 1; };
     };
 }
