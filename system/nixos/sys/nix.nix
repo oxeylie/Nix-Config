@@ -8,7 +8,7 @@
     {
       imports = [ self.modules.generic.nix-conf ];
 
-      nix.optimise.dates = optionals cfg.gc.enable "24hr";
-      nix.gc.dates = optionals cfg.gc.enable "24hr";
+      nix.optimise.dates = optionals cfg.gc.enable [ "Mon *-*-* 03:15" ];
+      nix.gc.dates = optionals cfg.gc.enable [ "Mon *-*-* 03:45" ];
     };
 }
