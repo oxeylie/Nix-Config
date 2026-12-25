@@ -12,6 +12,7 @@ in
     }:
     let
       inherit (lib) optionalAttrs mkIf;
+      inherit (pkgs.stdenv.hostPlatform) isDarwin;
       cfg = config.hm.pkgs;
       theme-enabled = isDefAndRespects (strToOpt "theme.enable") config (v: v);
       theme = config.theme;
@@ -70,9 +71,12 @@ in
                 x = 5;
                 y = 0;
               };
-              opacity = 0.85;
+              opacity = if isDarwin then 1.0 else 0.85;
               blur = true;
             };
+          }
+          // optionalAttrs isDarwin {
+            env.TERMINFO_DIRS = "${config.home.profileDirectory}/share/terminfo:/usr/share/terminfo";
           }
           // optionalAttrs theme-enabled {
             general.import = [ alacritty-theme-file ];

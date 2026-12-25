@@ -20,7 +20,7 @@
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "plasma-manager": "github:nix-community/plasma-manager",
-    "sketchybar-config": "github:oxeylie/sketchybar-config/lua-port",
+    "sketchybar-config": "github:oxeylie/sketchybar-config",
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack"
   },
@@ -252,9 +252,13 @@
     "type": "github",
     "owner": "oxeylie",
     "repo": "sketchybar-config",
-    "rev": "bbc81ce1aa0c24a71865107047cb4fb7c9f43972",
-    "narHash": "sha256-ibOuhcVrm1w0w7yVfI4jfwRHLScsUfotAVPzF0Tthqo=",
-    "lastModified": 1795014038,
+    "rev": "f0b544307f2f53b31153c41d33619be83f90789f",
+    "narHash": "sha256-KzG96tQHvodI8DYxG1rfOM3/rT4qNQxS9JGfhZPq6PA=",
+    "lastModified": 1798132367,
+    "archive": {
+      "hash": "sha256-JxFxQavLOXlKqacKWSloNyfgN/r4JdLUE5jTO5JpSNc=",
+      "outHash": "sha256-rmVasZJc3LDeS2DLFJVRj9/l3jE68PoSGlolsh7y2N4="
+    },
     "public": true
   },
   "sops-nix": {

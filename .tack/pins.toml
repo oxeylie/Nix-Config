@@ -43,7 +43,7 @@ url = "gh:nix-community/home-manager"
 url = "gh:nix-community/plasma-manager"
 
 [inputs.sketchybar-config]
-url = "gh:oxeylie/sketchybar-config/lua-port"
+url = "gh:oxeylie/sketchybar-config"
 type = "fetch"
 
 # Homebrew taps

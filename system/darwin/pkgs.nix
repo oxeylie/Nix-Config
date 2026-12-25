@@ -22,7 +22,6 @@
         ]
         ++ optionals cfg.gui.enable [
           betterdisplay
-          lulu
         ];
     };
 }
