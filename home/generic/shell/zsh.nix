@@ -44,7 +44,28 @@
             # NEWLINE=$'\n'
             # PS1="%{$NEWLINE%}%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[blue]%}@%{$fg[green]%}%m%{$fg[magenta]%}:%{$fg[cyan]%}%~%{$fg[red]%}]%{$reset_color%}$ "
 
+            autoload -Uz add-zsh-hook
+
+            _blank_line() {
+              if [[ -n $_not_first ]]; then
+                echo
+              fi
+              _not_first=1
+            }
+            add-zsh-hook precmd _blank_line
+
+            _check_clear() {
+              if [[ $1 == "clear" ]]; then
+                unset _not_first
+              fi
+            }
+            add-zsh-hook preexec _check_clear
+
             setopt interactivecomments
+          '')
+          (mkAfter ''
+            PROMPT=$'%{\e[?7l%}'$PROMPT$'%{\e[?7h%}'
+            ZLE_RPROMPT_INDENT=0
           '')
           (mkAfter config.hm.shell.extraInitContent)
         ];
@@ -350,7 +371,7 @@
                 primary-color = subtle;
                 l-fmt = [
                   "[](fg:${background})"
-                  "[─╮ ](fg:${primary-color})"
+                  "[─╮](fg:${primary-color})"
                   "$line_break"
                   "$character"
                 ];
@@ -369,7 +390,7 @@
             ];
 
             base-settings = {
-              add_newline = true;
+              add_newline = false;
               scan_timeout = 10;
               format = concatStrings (builtins.concatLists (map (v: v.l-fmt) elems));
               right_format = concatStrings (builtins.concatLists (map (v: v.r-fmt) elems));

@@ -294,6 +294,7 @@ in
       home.file.".clang-format".text = clangd-config;
       # home.file."Projects/.clang-format".text = clangd-config;
 
+      home.sessionVariables.MANPAGER = "${lib.getExe pkgs.neovim} +Man!";
       home.sessionVariables.EDITOR = lib.getExe pkgs.neovim;
     };
 }
