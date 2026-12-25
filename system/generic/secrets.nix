@@ -22,7 +22,9 @@ let
         mode = "0400";
         owner = config.users.users.${user}.name;
       };
-      mkPasswordForUser = { neededForUsers = true; };
+      mkPasswordForUser = {
+        neededForUsers = true;
+      };
 
       envKeyPath = builtins.getEnv "SOPS_KEY_FILE";
       keyFile =
@@ -42,8 +44,8 @@ let
         defaultSopsFile = "${flake-resources.secrets}/secrets.yaml";
         age = { inherit keyFile; };
         secrets = {
-          "ftn/ssh-front" = mkSecretForUser "camille";
-          "ftn/ssh-node" = mkSecretForUser "camille";
+          "ftn/ssh-master-global" = mkSecretForUser "camille";
+          "ftn/ssh-node-local" = mkSecretForUser "camille";
           "oxeylie/ssh-id" = mkSecretForUser "camille";
           "camille/github-token" = mkSecretForUser "camille";
           "camille/password" = mkPasswordForUser;

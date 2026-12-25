@@ -23,5 +23,5 @@ let
     };
 in
 {
-  pkgs-overlays = [ (final: prev: { ft-haptic = prev.callPackage pkg { }; }) ];
+  overlays = [ (final: prev: { ft-haptic = prev.callPackage pkg { }; }) ];
 }

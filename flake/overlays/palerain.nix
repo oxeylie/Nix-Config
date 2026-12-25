@@ -24,7 +24,5 @@ let
       pkgs.palera1n;
 in
 {
-  pkgs-overlays = [
-    (final: prev: { palera1n = new-package { pkgs = prev; }; })
-  ];
+  overlays = [ (final: prev: { palera1n = new-package { pkgs = prev; }; }) ];
 }

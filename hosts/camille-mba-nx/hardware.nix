@@ -1,5 +1,5 @@
 let
-  hostname = "MacBookAirCam-M3-asahi";
+  hostname = "camille-mba-nx";
 in
 {
   flake.modules.nixos."${hostname}-hardware" =

@@ -28,9 +28,9 @@
     "type": "github",
     "owner": "oxeylie",
     "repo": "flake-modules",
-    "rev": "8b241caae2fbe888a6008306b9ba480dfd5cfa98",
-    "narHash": "sha256-HsUMlvf/P3PqG5yOLCwrOsh/vsegdih4coKXfVNzj0s=",
-    "lastModified": 1798124997,
+    "rev": "6350d6013ef9e6fb3b88e0b384929822e74e6cd6",
+    "narHash": "sha256-XnBWW4jA+fSt1IsB5UwTfUN0XDRH5H4wAxcSKZB/gRk=",
+    "lastModified": 1798224907,
     "public": true
   },
   "flake-parts": {

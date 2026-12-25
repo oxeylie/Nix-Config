@@ -56,7 +56,7 @@ let
     };
 in
 {
-  pkgs-overlays = [
+  overlays = [
     (final: prev: {
       libresprite = prev.libresprite.overrideAttrs (old: new-attrs { inherit prev old; });
       libresprite-app = final.callPackage pkg { };

@@ -15,7 +15,7 @@ let
   };
 in
 {
-  pkgs-overlays = [
+  overlays = [
     (final: prev: {
       yabai = prev.yabai.overrideAttrs (
         old:

@@ -23,7 +23,7 @@
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "server";
-            identityFile = secrets."ftn/ssh-front".path;
+            identityFile = secrets."ftn/ssh-master-global".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;
@@ -32,7 +32,7 @@
             hostname = "10.0.0.2";
             user = "server";
             proxyJump = "FTN-Server";
-            identityFile = secrets."ftn/ssh-node".path;
+            identityFile = secrets."ftn/ssh-node-local".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;
@@ -40,7 +40,7 @@
             port = 22;
             hostname = "ftnetwork.duckdns.org";
             user = "camille";
-            identityFile = secrets."ftn/ssh-front".path;
+            identityFile = secrets."ftn/ssh-master-global".path;
             addKeysToAgent = "yes";
           }
           // optionalAttrs isDarwin darwinKeychainOption;

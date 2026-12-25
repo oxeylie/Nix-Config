@@ -23,5 +23,5 @@ let
     };
 in
 {
-  pkgs-overlays = [ (final: prev: { menubar-cli = prev.callPackage pkg { }; }) ];
+  overlays = [ (final: prev: { menubar-cli = prev.callPackage pkg { }; }) ];
 }

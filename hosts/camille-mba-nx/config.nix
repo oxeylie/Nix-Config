@@ -7,7 +7,7 @@
 let
   inherit (inputs.nixpkgs.lib) nixosSystem;
   flake-resources = config.lib.resources;
-  hostname = "camille-mba-mc";
+  hostname = "camille-mba-nx";
 in
 {
   flake.modules.nixos."${hostname}-config" = {

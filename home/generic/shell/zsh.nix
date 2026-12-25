@@ -70,12 +70,12 @@
               fi
             }
             add-zsh-hook preexec _check_clear
-
-            setopt interactivecomments
           '')
           (mkAfter ''
             PROMPT=$'%{\e[?7l%}'$PROMPT$'%{\e[?7h%}'
             ZLE_RPROMPT_INDENT=0
+
+            setopt nointeractivecomments
           '')
           (mkAfter config.hm.shell.extraInitContent)
         ];

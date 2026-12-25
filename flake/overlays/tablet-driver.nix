@@ -26,5 +26,5 @@ let
     };
 in
 {
-  pkgs-overlays = [ (final: prev: { wacom-tablet-driver = prev.callPackage pkg { }; }) ];
+  overlays = [ (final: prev: { wacom-tablet-driver = prev.callPackage pkg { }; }) ];
 }

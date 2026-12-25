@@ -9,9 +9,7 @@ let
   };
 in
 {
-  pkgs-overlays = [
-    (final: prev: {
-      sketchybar = prev.sketchybar.overrideAttrs (old: new-attrs { inherit old; });
-    })
+  overlays = [
+    (final: prev: { sketchybar = prev.sketchybar.overrideAttrs (old: new-attrs { inherit old; }); })
   ];
 }

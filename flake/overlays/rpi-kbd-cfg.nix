@@ -42,5 +42,5 @@ let
     };
 in
 {
-  pkgs-overlays = [ (final: prev: { rpi-keyboard-config = prev.callPackage pkg { }; }) ];
+  overlays = [ (final: prev: { rpi-keyboard-config = prev.callPackage pkg { }; }) ];
 }

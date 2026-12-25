@@ -5,7 +5,6 @@
     {
       imports =
         (with self.modules.generic; [
-          tack
           pkgs
           theme
           gruvbox-theme
