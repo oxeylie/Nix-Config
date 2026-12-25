@@ -7,7 +7,7 @@
 let
   inherit (inputs.nix-darwin.lib) darwinSystem;
   flake-resources = config.lib.resources;
-  hostname = "MacBookAirCam-M3";
+  hostname = "camille-mba-mc";
 in
 {
   flake.modules.darwin."${hostname}-config" = {

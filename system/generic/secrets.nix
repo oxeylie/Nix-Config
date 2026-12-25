@@ -22,7 +22,7 @@ let
         mode = "0400";
         owner = config.users.users.${user}.name;
       };
-      mkPasswordForUser = user: { neededForUsers = true; };
+      mkPasswordForUser = { neededForUsers = true; };
 
       envKeyPath = builtins.getEnv "SOPS_KEY_FILE";
       keyFile =
@@ -44,9 +44,9 @@ let
         secrets = {
           "ftn/ssh-front" = mkSecretForUser "camille";
           "ftn/ssh-node" = mkSecretForUser "camille";
-          "camille/ssh-id" = mkSecretForUser "camille";
+          "oxeylie/ssh-id" = mkSecretForUser "camille";
           "camille/github-token" = mkSecretForUser "camille";
-          "camille/password" = mkPasswordForUser "camille";
+          "camille/password" = mkPasswordForUser;
         };
       };
     };

@@ -39,24 +39,34 @@
         enable = true;
         initContent = mkMerge [
           (mkBefore ''
-            # Prompt aspect
-            # autoload -U colors && colors
-            # NEWLINE=$'\n'
-            # PS1="%{$NEWLINE%}%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[blue]%}@%{$fg[green]%}%m%{$fg[magenta]%}:%{$fg[cyan]%}%~%{$fg[red]%}]%{$reset_color%}$ "
+            autoload -U colors && colors
+
+            toggle-prompt() {
+              if ! [[ -v _prev_prompt ]]; then
+                _prev_prompt=$PROMPT
+                _prev_rprompt=$RPROMPT
+                fg[gray]=$'\e[38;5;8m'
+                PROMPT="%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[blue]%}@%{$fg[green]%}%m%{$fg[magenta]%}:%{$fg[cyan]%}%~%{$fg[red]%}]%{$fg[gray]%}$%{$reset_color%} "
+                unset RPROMPT
+              else
+                PROMPT=$_prev_prompt
+                RPROMPT=$_prev_rprompt
+                unset _prev_prompt _prev_rprompt
+              fi
+            }
 
             autoload -Uz add-zsh-hook
-
             _blank_line() {
-              if [[ -n $_not_first ]]; then
+              if [[ -n $_not_first_line ]]; then
                 echo
               fi
-              _not_first=1
+              _not_first_line=1
             }
             add-zsh-hook precmd _blank_line
 
             _check_clear() {
               if [[ $1 == "clear" ]]; then
-                unset _not_first
+                unset _not_first_line
               fi
             }
             add-zsh-hook preexec _check_clear

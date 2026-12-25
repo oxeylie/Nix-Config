@@ -7,7 +7,7 @@
 let
   inherit (inputs.nixpkgs.lib) nixosSystem;
   flake-resources = config.lib.resources;
-  hostname = "MacBookAirCam-M3-asahi";
+  hostname = "camille-mba-mc";
 in
 {
   flake.modules.nixos."${hostname}-config" = {

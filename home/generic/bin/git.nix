@@ -17,8 +17,8 @@ in
         email = "oxeylie@gmail.com";
         name = "oxeylie";
         login = config.home.username;
-        private-key = secrets."camille/ssh-id".path;
-        public-key = "${flake-resources.secrets}/${login}-ssh-id.pub";
+        private-key = secrets."${name}/ssh-id".path;
+        public-key = "${flake-resources.secrets}/${name}-ssh-id.pub";
       };
     in
     {
